@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.channel:Security AND (winlog.event_data.source:WinEventLog\\:Security AND (winlog.event_data.LogonType:3 AND (winlog.event_data.Status:(0xC000006A OR 0xC0000064 OR 0xC000006D OR 0xC0000234))))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

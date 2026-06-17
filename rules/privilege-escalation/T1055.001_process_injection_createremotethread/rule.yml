@@ -1,0 +1,42 @@
+title: Process Injection via CreateRemoteThread into System Process
+id: ae358a3d-3c92-4779-98f7-42e520ed35d7
+status: experimental
+description: |
+  Detects process injection attempts using CreateRemoteThread API calls targeting
+  critical Windows system processes such as lsass.exe, svchost.exe, winlogon.exe,
+  explorer.exe, and csrss.exe from non-system source images. This technique is
+  commonly used by malware, RATs, and post-exploitation frameworks for privilege
+  escalation, persistence, and defense evasion.
+references:
+  - https://attack.mitre.org/techniques/T1055/001/
+  - https://docs.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/create_remote_thread/create_remote_thread_win_susp_targets.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1055.001
+  - attack.privilege_escalation
+  - attack.defense_evasion
+logsource:
+  category: create_remote_thread
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith:
+      - '\lsass.exe'
+      - '\svchost.exe'
+      - '\winlogon.exe'
+      - '\explorer.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+      - '\services.exe'
+  filter_legit:
+    SourceImage|contains:
+      - '\Windows\System32\'
+      - '\Windows\SysWOW64\'
+  condition: selection and not filter_legit
+falsepositives:
+  - Security software (EDR/AV) that legitimately injects into processes for monitoring
+  - Some legitimate system management tools that use thread injection
+  - Debugging tools used by developers in development environments
+level: critical

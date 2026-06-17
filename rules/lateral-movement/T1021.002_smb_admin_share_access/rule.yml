@@ -1,0 +1,33 @@
+title: Administrative Share Access via SMB
+id: 5e7f1f38-00f9-443b-8c75-a7c834339da7
+status: experimental
+description: |
+  Detects network access to Windows administrative shares (ADMIN$, C$, IPC$)
+  as recorded by EventID 5140. Attackers frequently access administrative shares
+  during lateral movement to copy tools, execute payloads remotely, and access
+  sensitive files across the network using compromised credentials.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5140
+  - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=5140
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1021.002
+  - attack.lateral_movement
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5140
+    ShareName|contains:
+      - 'ADMIN$'
+      - 'C$'
+      - 'IPC$'
+  condition: selection
+falsepositives:
+  - Domain admins and IT staff accessing admin shares for remote management
+  - Backup software using admin shares to access all system files
+  - SCCM/Intune agent operations that use admin shares for software deployment
+level: medium

@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\svchost.exe OR *\\\\lsass.exe OR *\\\\csrss.exe OR *\\\\wininit.exe OR *\\\\services.exe OR *\\\\winlogon.exe OR *\\\\smss.exe OR *\\\\taskhost.exe OR *\\\\taskhostw.exe)) AND (NOT (winlog.event_data.FolderPath:(*\\\\Windows\\\\System32\\\\* OR *\\\\Windows\\\\SysWOW64\\\\*)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

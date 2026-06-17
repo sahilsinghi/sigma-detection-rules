@@ -1,0 +1,42 @@
+title: Suspicious Windows Service Creation
+id: d8989b50-534b-45f8-a8af-45880c0aeda3
+status: experimental
+description: |
+  Detects creation of new Windows services via sc.exe or PowerShell New-Service
+  cmdlet, particularly when the service binary path points to suspicious locations
+  such as temp directories, AppData, or uses scripting interpreters. Malware and
+  post-exploitation frameworks commonly use service creation for persistence.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_sc_create_service.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1543.003
+  - attack.persistence
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_sc:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains: 'create'
+  selection_ps:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: 'New-Service'
+  suspicious_path:
+    CommandLine|contains:
+      - 'AppData'
+      - '\Temp\'
+      - '\Users\Public\'
+      - 'powershell'
+      - 'cmd.exe'
+      - 'mshta'
+      - 'wscript'
+  condition: (selection_sc or selection_ps) and suspicious_path
+falsepositives:
+  - Legitimate software installers creating services during setup
+  - IT automation tools provisioning services on managed endpoints
+  - Development environments creating local service processes for testing
+level: high

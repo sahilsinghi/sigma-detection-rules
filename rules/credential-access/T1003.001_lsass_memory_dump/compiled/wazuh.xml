@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: LSASS Memory Access with Suspicious Granted Access Rights -->
+  <!-- Technique: T1003.001 -->
+  <rule id="108502" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)0x1010</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)0x1410</field>
+    <description>Sigma: LSASS Memory Access with Suspicious Granted Access Rights</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>attack.t1003.001,attack.credential_access</group>
+  </rule>
+</group>

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ((FolderPath endswith "\\net.exe" or FolderPath endswith "\\net1.exe") and (ProcessCommandLine contains " user" or ProcessCommandLine contains " localgroup" or ProcessCommandLine contains " group" or ProcessCommandLine contains " accounts")) and (not(ProcessCommandLine contains "/add"))

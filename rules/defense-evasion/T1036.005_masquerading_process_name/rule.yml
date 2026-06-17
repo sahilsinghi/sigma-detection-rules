@@ -1,0 +1,42 @@
+title: System Process Running from Non-Standard Location
+id: 7a2af6fe-9436-4fc2-a826-b6b82d1283fd
+status: experimental
+description: |
+  Detects processes with names identical to critical Windows system processes
+  (svchost.exe, lsass.exe, csrss.exe, etc.) but executing from locations other
+  than System32 or SysWOW64. Attackers name malicious executables after legitimate
+  system processes to blend in and evade detection through visual masquerading.
+references:
+  - https://attack.mitre.org/techniques/T1036/005/
+  - https://docs.microsoft.com/en-us/sysinternals/downloads/process-explorer
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_system_exe_anomaly.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1036.005
+  - attack.defense_evasion
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\svchost.exe'
+      - '\lsass.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+      - '\services.exe'
+      - '\winlogon.exe'
+      - '\smss.exe'
+      - '\taskhost.exe'
+      - '\taskhostw.exe'
+  filter_legit:
+    Image|contains:
+      - '\Windows\System32\'
+      - '\Windows\SysWOW64\'
+  condition: selection and not filter_legit
+falsepositives:
+  - Virtualization software that runs modified versions of system processes
+  - Antivirus or EDR solutions running system process lookalikes for monitoring (rare)
+  - Misidentified paths due to symbolic links or junction points (verify path resolution)
+level: critical

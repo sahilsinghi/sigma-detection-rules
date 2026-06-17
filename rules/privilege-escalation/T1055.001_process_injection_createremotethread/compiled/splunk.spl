@@ -1,0 +1,1 @@
+TargetImage IN ("*\\lsass.exe", "*\\svchost.exe", "*\\winlogon.exe", "*\\explorer.exe", "*\\csrss.exe", "*\\wininit.exe", "*\\services.exe") NOT (SourceImage IN ("*\\Windows\\System32\\*", "*\\Windows\\SysWOW64\\*"))

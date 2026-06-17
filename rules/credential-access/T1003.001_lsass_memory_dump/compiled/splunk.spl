@@ -1,0 +1,1 @@
+TargetImage="*\\lsass.exe" GrantedAccess IN ("*0x1010*", "*0x1410*", "*0x147a*", "*0x1fffff*", "*0x1f3fff*", "*0x143a*") NOT (SourceImage IN ("*\\Windows\\System32\\*", "*\\Windows\\SysWOW64\\*", "*\\Windows\\CCM\\*"))

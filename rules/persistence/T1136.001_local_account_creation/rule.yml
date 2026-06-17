@@ -1,0 +1,31 @@
+title: Local User Account Created
+id: 25c88084-a8a7-45fb-934e-1e1ae4a1f9a6
+status: experimental
+description: |
+  Detects creation of a new local user account as recorded by Windows Security
+  Event ID 4720. Attackers frequently create backdoor accounts to maintain
+  persistent access to compromised systems, particularly after gaining initial
+  access via other means. Any unexpected account creation should be investigated.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+  - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4720
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1136.001
+  - attack.persistence
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  filter_legit_creators:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_legit_creators
+falsepositives:
+  - IT administrators creating new user accounts during onboarding
+  - Automated provisioning systems creating service or application accounts
+  - Software installations that require dedicated local accounts
+level: medium

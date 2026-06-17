@@ -1,0 +1,46 @@
+<!-- Sample Sysmon EventID 1 - Process Creation -->
+<!-- Technique: T1059.003 - Windows Command Shell -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>1</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>1</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T11:02:44.812Z'/>
+    <EventRecordID>50134</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-03.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 11:02:44.812</Data>
+    <Data Name='ProcessGuid'>{F0E1D2C3-ABCD-EF01-2345-678901234567}</Data>
+    <Data Name='ProcessId'>7812</Data>
+    <Data Name='Image'>C:\Windows\System32\cmd.exe</Data>
+    <Data Name='FileVersion'>10.0.19041.1</Data>
+    <Data Name='Description'>Windows Command Processor</Data>
+    <Data Name='Product'>Microsoft® Windows® Operating System</Data>
+    <Data Name='Company'>Microsoft Corporation</Data>
+    <Data Name='OriginalFileName'>Cmd.Exe</Data>
+    <Data Name='CommandLine'>cmd.exe /c net user backdoor P@ssw0rd123 /add &amp; net localgroup administrators backdoor /add</Data>
+    <Data Name='CurrentDirectory'>C:\Windows\Temp\</Data>
+    <Data Name='User'>CORP\jane.smith</Data>
+    <Data Name='LogonGuid'>{D4E5F601-4567-89AB-DEF0-123456789012}</Data>
+    <Data Name='LogonId'>0x9b2c1</Data>
+    <Data Name='TerminalSessionId'>0</Data>
+    <Data Name='IntegrityLevel'>System</Data>
+    <Data Name='Hashes'>MD5=8A2122A120E8B763D2EFDE2E3E6ADCA8,SHA256=B4112F9C3A5D7E8F9012345678901234ABCDEF0123456789ABCDEF0123456789AB</Data>
+    <Data Name='ParentProcessGuid'>{E5F60123-5678-9ABC-EF01-234567890123}</Data>
+    <Data Name='ParentProcessId'>9024</Data>
+    <Data Name='ParentImage'>C:\Users\jane.smith\AppData\Roaming\svchost32.exe</Data>
+    <Data Name='ParentCommandLine'>C:\Users\jane.smith\AppData\Roaming\svchost32.exe -install</Data>
+    <Data Name='ParentUser'>CORP\jane.smith</Data>
+  </EventData>
+</Event>

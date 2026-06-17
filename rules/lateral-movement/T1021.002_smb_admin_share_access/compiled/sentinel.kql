@@ -1,0 +1,1 @@
+source =~ "WinEventLog:Security" and (ShareName contains "ADMIN$" or ShareName contains "C$" or ShareName contains "IPC$")

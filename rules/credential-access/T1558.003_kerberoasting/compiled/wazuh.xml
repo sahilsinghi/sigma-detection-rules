@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Kerberoasting - TGS Request with RC4 Encryption -->
+  <!-- Technique: T1558.003 -->
+  <rule id="100978" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.ticketEncryptionType" type="pcre2">(?i)0x17</field>
+    <field name="win.eventdata.serviceName" type="pcre2">(?i)\$</field>
+    <field name="win.eventdata.serviceName" type="pcre2">(?i)krbtgt</field>
+    <description>Sigma: Kerberoasting - TGS Request with RC4 Encryption</description>
+    <mitre><id>T1558.003</id></mitre>
+    <group>attack.t1558.003,attack.credential_access</group>
+  </rule>
+</group>

@@ -1,0 +1,2 @@
+DeviceFileEvents
+| where (FolderPath endswith ".encrypted" or FolderPath endswith ".locked" or FolderPath endswith ".crypto" or FolderPath endswith ".crypt" or FolderPath endswith ".enc" or FolderPath endswith ".ransom" or FolderPath endswith ".wnry" or FolderPath endswith ".WNCRYPT" or FolderPath endswith ".locky" or FolderPath endswith ".cerber" or FolderPath endswith ".zepto" or FolderPath endswith ".ryuk") or (InitiatingProcessFolderPath endswith "\\vssadmin.exe" and InitiatingProcessCommandLine contains "delete shadows")

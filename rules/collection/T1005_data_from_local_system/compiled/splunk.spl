@@ -1,0 +1,1 @@
+Image IN ("*\\robocopy.exe", "*\\xcopy.exe", "*\\copy.exe", "*\\powershell.exe") CommandLine IN ("*\\Documents*", "*\\Desktop*", "*\\NTDS*", "*\\SAM*", "*\\Downloads*", "*ntds.dit*", "*\\Passwords*", "*\\secret*")

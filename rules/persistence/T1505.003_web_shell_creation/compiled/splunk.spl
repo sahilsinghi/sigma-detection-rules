@@ -1,0 +1,1 @@
+Image IN ("*\\w3wp.exe*", "*\\httpd.exe*", "*\\nginx.exe*", "*\\php-cgi.exe*", "*\\php.exe*", "*\\tomcat*") TargetFilename IN ("*.asp", "*.aspx", "*.php", "*.jsp", "*.jspx", "*.cfm", "*.ashx", "*.asmx")

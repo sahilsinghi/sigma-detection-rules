@@ -1,0 +1,14 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Bash History Manipulation Detected on Linux -->
+  <!-- Technique: T1059.004, T1070.003 -->
+  <rule id="106020" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)HISTFILE=/dev/null</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)HISTSIZE=0</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)HISTFILESIZE=0</field>
+    <description>Sigma: Bash History Manipulation Detected on Linux</description>
+    <mitre><id>T1059.004</id></mitre>
+    <mitre><id>T1070.003</id></mitre>
+    <group>attack.t1059.004,attack.execution,attack.t1070.003,attack.defense_evasion</group>
+  </rule>
+</group>

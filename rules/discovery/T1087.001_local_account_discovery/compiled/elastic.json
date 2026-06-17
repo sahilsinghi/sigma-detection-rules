@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "((winlog.event_data.FolderPath:(*\\\\net.exe OR *\\\\net1.exe)) AND (winlog.event_data.ProcessCommandLine:(*\\ user* OR *\\ localgroup* OR *\\ group* OR *\\ accounts*))) AND (NOT winlog.event_data.ProcessCommandLine:*\\/add*)",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

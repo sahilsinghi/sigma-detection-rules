@@ -1,0 +1,1 @@
+source =~ "WinEventLog:Security" and (LogonType == 3 and (Status in~ ("0xC000006A", "0xC0000064", "0xC000006D", "0xC0000234")))

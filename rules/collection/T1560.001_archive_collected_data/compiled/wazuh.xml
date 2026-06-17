@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Data Archival with Password Protection via Compression Tools -->
+  <!-- Technique: T1560.001 -->
+  <rule id="106827" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\7z\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\7za\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\rar\.exe</field>
+    <description>Sigma: Data Archival with Password Protection via Compression Tools</description>
+    <mitre><id>T1560.001</id></mitre>
+    <group>attack.t1560.001,attack.collection</group>
+  </rule>
+</group>

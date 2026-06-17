@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: PowerShell Encoded Command Execution -->
+  <!-- Technique: T1059.001 -->
+  <rule id="106943" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\-EncodedCommand</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\-encodedcommand</field>
+    <description>Sigma: PowerShell Encoded Command Execution</description>
+    <mitre><id>T1059.001</id></mitre>
+    <group>attack.t1059.001,attack.execution</group>
+  </rule>
+</group>

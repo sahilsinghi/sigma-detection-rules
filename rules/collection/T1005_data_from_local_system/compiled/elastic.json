@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\robocopy.exe OR *\\\\xcopy.exe OR *\\\\copy.exe OR *\\\\powershell.exe)) AND (winlog.event_data.ProcessCommandLine:(*\\\\Documents* OR *\\\\Desktop* OR *\\\\NTDS* OR *\\\\SAM* OR *\\\\Downloads* OR *ntds.dit* OR *\\\\Passwords* OR *\\\\secret*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Windows Defender Disabled via PowerShell -->
+  <!-- Technique: T1562.001 -->
+  <rule id="104613" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Set\-MpPreference\ \-DisableRealtimeMonitoring\ \$true</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Set\-MpPreference\ \-DisableRealtimeMonitoring\ 1</field>
+    <description>Sigma: Windows Defender Disabled via PowerShell</description>
+    <mitre><id>T1562.001</id></mitre>
+    <group>attack.t1562.001,attack.defense_evasion</group>
+  </rule>
+</group>

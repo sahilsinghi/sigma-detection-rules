@@ -1,0 +1,41 @@
+title: Suspicious CMD Execution from Non-Standard Parent Process
+id: a1b6fe35-4260-4f58-a23f-4f6deae27fab
+status: experimental
+description: |
+  Detects cmd.exe being used to execute suspicious commands (registry modification,
+  user account creation, service creation, privilege enumeration) when spawned by
+  non-standard parent processes. This pattern is commonly associated with malware
+  droppers, macro execution, and post-exploitation frameworks using cmd as a proxy.
+references:
+  - https://attack.mitre.org/techniques/T1059/003/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/cmd
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_cmd_susp_execution.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1059.003
+  - attack.execution
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\cmd.exe'
+    CommandLine|contains:
+      - '/c reg add'
+      - '/c net user'
+      - '/c sc create'
+      - 'whoami /priv'
+      - '/c wmic'
+      - '/c powershell'
+  filter_legit_parents:
+    ParentImage|endswith:
+      - '\explorer.exe'
+      - '\cmd.exe'
+      - '\conhost.exe'
+  condition: selection and not filter_legit_parents
+falsepositives:
+  - Installer scripts or setup wizards that spawn cmd for configuration
+  - IT management tools (Ansible, Chef) running cmd-based tasks
+  - Help desk software using remote command execution via cmd
+level: medium

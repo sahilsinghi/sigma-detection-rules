@@ -1,0 +1,1 @@
+CommandLine IN ("*unattend.xml*", "*sysprep.inf*", "*web.config*", "*id_rsa*", "*.aws\\credentials*", "*secret*", "*password.txt*", "*pass.txt*", "*credentials.xml*", "*.htpasswd*", "*vnc.ini*", "*ultravnc.ini*")

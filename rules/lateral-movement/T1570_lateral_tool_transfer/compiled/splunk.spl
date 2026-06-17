@@ -1,0 +1,1 @@
+Image IN ("*\\cmd.exe", "*\\powershell.exe") CommandLine IN ("*net use \\\\*", "*copy \\\\*", "*xcopy \\\\*", "*robocopy \\\\*", "*move \\\\*")

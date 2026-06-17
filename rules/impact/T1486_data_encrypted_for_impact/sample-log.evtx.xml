@@ -1,0 +1,76 @@
+<!-- Sample Sysmon EventID 11 - FileCreate (Ransomware Extension) -->
+<!-- Technique: T1486 - Data Encrypted for Impact -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<!-- Note: Mass file rename with ransomware extension + vssadmin delete shadows are the key indicators -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>11</EventID>
+    <Version>2</Version>
+    <Level>4</Level>
+    <Task>11</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T23:59:12.009Z'/>
+    <EventRecordID>1298341</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='148'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>FILESERVER-01.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 23:59:12.009</Data>
+    <Data Name='ProcessGuid'>{ABCDEF01-ABCD-CDEF-EF01-678901234567}</Data>
+    <Data Name='ProcessId'>9312</Data>
+    <Data Name='Image'>C:\Windows\Temp\ransomware.exe</Data>
+    <Data Name='TargetFilename'>C:\Users\alice.jones\Documents\Q4_Financial_Report.xlsx.encrypted</Data>
+    <Data Name='CreationUtcTime'>2024-01-15 23:59:12.009</Data>
+    <Data Name='User'>CORP\alice.jones</Data>
+  </EventData>
+</Event>
+<!-- Secondary indicator: Shadow copy deletion -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>1</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>1</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T23:58:44.112Z'/>
+    <EventRecordID>1298321</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>FILESERVER-01.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 23:58:44.112</Data>
+    <Data Name='ProcessGuid'>{BCDEF012-BCDE-DEF0-F012-789012345678}</Data>
+    <Data Name='ProcessId'>7834</Data>
+    <Data Name='Image'>C:\Windows\System32\vssadmin.exe</Data>
+    <Data Name='FileVersion'>10.0.19041.1</Data>
+    <Data Name='Description'>Command Line Interface for Microsoft® Volume Shadow Copy Service</Data>
+    <Data Name='Product'>Microsoft® Windows® Operating System</Data>
+    <Data Name='Company'>Microsoft Corporation</Data>
+    <Data Name='OriginalFileName'>VSSADMIN.EXE</Data>
+    <Data Name='CommandLine'>vssadmin.exe delete shadows /all /quiet</Data>
+    <Data Name='CurrentDirectory'>C:\Windows\Temp\</Data>
+    <Data Name='User'>NT AUTHORITY\SYSTEM</Data>
+    <Data Name='LogonGuid'>{00000000-0000-0000-0000-000000000000}</Data>
+    <Data Name='LogonId'>0x3e7</Data>
+    <Data Name='TerminalSessionId'>0</Data>
+    <Data Name='IntegrityLevel'>System</Data>
+    <Data Name='Hashes'>MD5=2EE31D9BF54A27111A44C5D77A21E18A,SHA256=CDEF01234567890ABCDEF01234567890ABCDEF01234567890ABCDEF01234567890</Data>
+    <Data Name='ParentProcessGuid'>{ABCDEF01-ABCD-CDEF-EF01-678901234567}</Data>
+    <Data Name='ParentProcessId'>9312</Data>
+    <Data Name='ParentImage'>C:\Windows\Temp\ransomware.exe</Data>
+    <Data Name='ParentCommandLine'>ransomware.exe --encrypt --delete-shadows</Data>
+    <Data Name='ParentUser'>CORP\alice.jones</Data>
+  </EventData>
+</Event>

@@ -1,0 +1,39 @@
+title: System Information Discovery via Built-in Tools
+id: 34aef4dc-7c72-4211-8c88-2e697be70715
+status: experimental
+description: |
+  Detects execution of common system reconnaissance commands including systeminfo,
+  whoami, hostname, ipconfig, and nltest from non-standard parent processes.
+  Attackers run these commands immediately after initial access to understand the
+  compromised system environment, domain membership, and network configuration.
+references:
+  - https://attack.mitre.org/techniques/T1082/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/systeminfo
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_recon_activity.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1082
+  - attack.discovery
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\systeminfo.exe'
+      - '\whoami.exe'
+      - '\hostname.exe'
+      - '\ipconfig.exe'
+      - '\nltest.exe'
+      - '\net.exe'
+      - '\wmic.exe'
+  filter_legit_parent:
+    ParentImage|endswith:
+      - '\explorer.exe'
+  condition: selection and not filter_legit_parent
+falsepositives:
+  - IT support scripts running system diagnostics and inventory collection
+  - Software installers checking system configuration before installation
+  - RMM tools (ConnectWise, Kaseya) collecting system info for asset management
+level: low

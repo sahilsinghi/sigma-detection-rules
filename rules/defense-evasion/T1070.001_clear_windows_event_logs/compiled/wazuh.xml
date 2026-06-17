@@ -1,0 +1,12 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Windows Security or System Event Log Cleared -->
+  <!-- Technique: T1070.001 -->
+  <rule id="109054" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.system.eventID" type="pcre2">(?i)1102</field>
+    <field name="win.system.eventID" type="pcre2">(?i)104</field>
+    <description>Sigma: Windows Security or System Event Log Cleared</description>
+    <mitre><id>T1070.001</id></mitre>
+    <group>attack.t1070.001,attack.defense_evasion</group>
+  </rule>
+</group>

@@ -1,0 +1,94 @@
+{
+  "_comment": "Sample Linux auditd log - Bash History Manipulation",
+  "_technique": "T1059.004 - Unix Shell: Bash History Manipulation",
+  "_sanitized": "Real hostnames/IPs/usernames replaced with placeholders",
+  "records": [
+    {
+      "type": "SYSCALL",
+      "msg": "audit(1705321487.234:9841)",
+      "arch": "c000003e",
+      "syscall": "59",
+      "syscall_name": "execve",
+      "success": "yes",
+      "exit": "0",
+      "a0": "7f3a2b1c4d50",
+      "a1": "7f3a2b1c4d60",
+      "a2": "7f3a2b1c4d70",
+      "items": "2",
+      "ppid": "12345",
+      "pid": "13421",
+      "auid": "1001",
+      "uid": "0",
+      "gid": "0",
+      "euid": "0",
+      "suid": "0",
+      "fsuid": "0",
+      "egid": "0",
+      "sgid": "0",
+      "fsgid": "0",
+      "tty": "pts0",
+      "ses": "42",
+      "comm": "bash",
+      "exe": "/usr/bin/bash",
+      "key": "shell_history_modification"
+    },
+    {
+      "type": "EXECVE",
+      "msg": "audit(1705321487.234:9841)",
+      "argc": "3",
+      "a0": "bash",
+      "a1": "-c",
+      "a2": "export HISTFILE=/dev/null; export HISTSIZE=0; unset HISTFILE"
+    },
+    {
+      "type": "CWD",
+      "msg": "audit(1705321487.234:9841)",
+      "cwd": "/root"
+    },
+    {
+      "type": "PATH",
+      "msg": "audit(1705321487.234:9841)",
+      "item": "0",
+      "name": "/usr/bin/bash",
+      "inode": "131073",
+      "dev": "08:01",
+      "mode": "0100755",
+      "ouid": "0",
+      "ogid": "0",
+      "rdev": "00:00",
+      "objtype": "NORMAL",
+      "cap_fp": "0",
+      "cap_fi": "0",
+      "cap_fe": "0",
+      "cap_fver": "0",
+      "cap_frootid": "0"
+    },
+    {
+      "type": "PROCTITLE",
+      "msg": "audit(1705321487.234:9841)",
+      "proctitle": "bash -c export HISTFILE=/dev/null; export HISTSIZE=0; unset HISTFILE"
+    },
+    {
+      "type": "USER_LOGIN",
+      "msg": "audit(1705321482.100:9835)",
+      "pid": "12345",
+      "uid": "1001",
+      "auid": "1001",
+      "ses": "42",
+      "subj": "unconfined",
+      "msg_detail": "op=login acct=\"john.doe\" exe=/usr/sbin/sshd hostname=192.168.1.100 addr=192.168.1.100 terminal=sshd res=success",
+      "username": "john.doe",
+      "source_ip": "192.168.1.100",
+      "hostname": "LINUX-SERVER-01"
+    }
+  ],
+  "metadata": {
+    "hostname": "LINUX-SERVER-01",
+    "timestamp": "2024-01-15T08:04:47.234Z",
+    "event_id": "9841",
+    "session": "42",
+    "user": "john.doe",
+    "effective_uid": "0",
+    "note": "User escalated to root then immediately suppressed bash history"
+  }
+}

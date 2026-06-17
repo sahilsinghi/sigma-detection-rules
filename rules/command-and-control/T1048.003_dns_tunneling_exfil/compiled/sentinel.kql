@@ -1,0 +1,1 @@
+QueryName matches regex ".*[a-z0-9]{30,}.*" or (QueryName contains ".dnscat" or QueryName contains ".iodine" or QueryName contains "dnstunnel" or QueryName contains "dns2tcp" or QueryName contains ".tunnel.")

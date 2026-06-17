@@ -1,0 +1,41 @@
+<!-- Sample Sysmon EventID 3 - Network Connection -->
+<!-- Technique: T1071.001 - Application Layer Protocol: Web Protocols -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>3</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>3</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T16:00:01.441Z'/>
+    <EventRecordID>51456</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-17.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 16:00:01.441</Data>
+    <Data Name='ProcessGuid'>{E7F809AB-E456-F567-9ABC-345678901234}</Data>
+    <Data Name='ProcessId'>5123</Data>
+    <Data Name='Image'>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+    <Data Name='User'>CORP\jane.smith</Data>
+    <Data Name='Protocol'>tcp</Data>
+    <Data Name='Initiated'>true</Data>
+    <Data Name='SourceIsIpv6'>false</Data>
+    <Data Name='SourceIp'>192.168.1.117</Data>
+    <Data Name='SourceHostname'>WORKSTATION-17.corp.local</Data>
+    <Data Name='SourcePort'>52341</Data>
+    <Data Name='SourcePortName'>-</Data>
+    <Data Name='DestinationIsIpv6'>false</Data>
+    <Data Name='DestinationIp'>198.51.100.45</Data>
+    <Data Name='DestinationHostname'>update-cdn.randomdomain.net</Data>
+    <Data Name='DestinationPort'>443</Data>
+    <Data Name='DestinationPortName'>https</Data>
+  </EventData>
+</Event>

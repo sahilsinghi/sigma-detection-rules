@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\cmd.exe" or FolderPath endswith "\\powershell.exe") and (ProcessCommandLine contains "net use \\\\" or ProcessCommandLine contains "copy \\\\" or ProcessCommandLine contains "xcopy \\\\" or ProcessCommandLine contains "robocopy \\\\" or ProcessCommandLine contains "move \\\\")

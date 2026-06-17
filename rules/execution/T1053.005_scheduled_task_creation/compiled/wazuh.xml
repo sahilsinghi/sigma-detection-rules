@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Suspicious Scheduled Task Creation via schtasks.exe -->
+  <!-- Technique: T1053.005 -->
+  <rule id="101305" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/create</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/sc</field>
+    <description>Sigma: Suspicious Scheduled Task Creation via schtasks.exe</description>
+    <mitre><id>T1053.005</id></mitre>
+    <group>attack.t1053.005,attack.execution,attack.persistence</group>
+  </rule>
+</group>

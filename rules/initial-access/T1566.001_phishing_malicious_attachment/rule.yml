@@ -1,0 +1,43 @@
+title: Office Application Spawning Suspicious Child Process
+id: 5a7242df-ca7e-44b0-a9df-fcc65398e31a
+status: experimental
+description: |
+  Detects Microsoft Office applications (Word, Excel, PowerPoint) spawning
+  suspicious child processes such as cmd.exe, powershell.exe, wscript.exe,
+  mshta.exe, or regsvr32.exe, which is a common indicator of malicious macro
+  execution or phishing attachment exploitation.
+references:
+  - https://attack.mitre.org/techniques/T1566/001/
+  - https://docs.microsoft.com/en-us/microsoft-365/security/defender-endpoint/attack-surface-reduction
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_office_spawn_exe_from_users_dir.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1566.001
+  - attack.initial_access
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith:
+      - '\WINWORD.EXE'
+      - '\EXCEL.EXE'
+      - '\POWERPNT.EXE'
+      - '\MSPUB.EXE'
+      - '\VISIO.EXE'
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\regsvr32.exe'
+      - '\rundll32.exe'
+      - '\certutil.exe'
+  condition: selection
+falsepositives:
+  - Legitimate macros used by IT or finance teams for automation (document in allowlist by ParentCommandLine hash)
+  - Office add-ins or plugins that spawn helper processes
+  - PDF converters or print-to-PDF tools integrated with Office
+level: high

@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Web Shell File Written by Web Server Process -->
+  <!-- Technique: T1505.003 -->
+  <rule id="102448" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\w3wp\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\httpd\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\nginx\.exe</field>
+    <description>Sigma: Web Shell File Written by Web Server Process</description>
+    <mitre><id>T1505.003</id></mitre>
+    <group>attack.t1505.003,attack.persistence</group>
+  </rule>
+</group>

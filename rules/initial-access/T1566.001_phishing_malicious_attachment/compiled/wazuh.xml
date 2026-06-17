@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Office Application Spawning Suspicious Child Process -->
+  <!-- Technique: T1566.001 -->
+  <rule id="100505" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\WINWORD\.EXE</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\EXCEL\.EXE</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)\\POWERPNT\.EXE</field>
+    <description>Sigma: Office Application Spawning Suspicious Child Process</description>
+    <mitre><id>T1566.001</id></mitre>
+    <group>attack.t1566.001,attack.initial_access</group>
+  </rule>
+</group>

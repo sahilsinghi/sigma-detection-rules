@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Administrative Share Access via SMB -->
+  <!-- Technique: T1021.002 -->
+  <rule id="107095" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)ADMIN\$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)C\$</field>
+    <field name="win.eventdata.shareName" type="pcre2">(?i)IPC\$</field>
+    <description>Sigma: Administrative Share Access via SMB</description>
+    <mitre><id>T1021.002</id></mitre>
+    <group>attack.t1021.002,attack.lateral_movement</group>
+  </rule>
+</group>

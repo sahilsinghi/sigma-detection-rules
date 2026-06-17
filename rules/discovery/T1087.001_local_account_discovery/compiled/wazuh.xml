@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Local Account Enumeration via Net Commands -->
+  <!-- Technique: T1087.001 -->
+  <rule id="102379" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\net1\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\ user</field>
+    <description>Sigma: Local Account Enumeration via Net Commands</description>
+    <mitre><id>T1087.001</id></mitre>
+    <group>attack.t1087.001,attack.discovery</group>
+  </rule>
+</group>

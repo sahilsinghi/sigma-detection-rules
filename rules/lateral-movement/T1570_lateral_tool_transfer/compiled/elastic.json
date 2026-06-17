@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\cmd.exe OR *\\\\powershell.exe)) AND (winlog.event_data.ProcessCommandLine:(*net\\ use\\ \\\\\\\\* OR *copy\\ \\\\\\\\* OR *xcopy\\ \\\\\\\\* OR *robocopy\\ \\\\\\\\* OR *move\\ \\\\\\\\*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

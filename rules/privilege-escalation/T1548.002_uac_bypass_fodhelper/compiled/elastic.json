@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.event_data.InitiatingProcessFolderPath:*\\\\fodhelper.exe OR (winlog.event_data.RegistryKey:*\\\\SOFTWARE\\\\Classes\\\\ms\\-settings\\\\shell\\\\open\\\\command* AND (NOT (winlog.event_data.InitiatingProcessFolderPath:(*\\\\Windows\\\\System32\\\\* OR *\\\\Windows\\\\SysWOW64\\\\*))))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

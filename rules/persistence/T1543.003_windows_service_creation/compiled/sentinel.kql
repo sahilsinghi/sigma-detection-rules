@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ((FolderPath endswith "\\sc.exe" and ProcessCommandLine contains "create") or (FolderPath endswith "\\powershell.exe" and ProcessCommandLine contains "New-Service")) and (ProcessCommandLine contains "AppData" or ProcessCommandLine contains "\\Temp\\" or ProcessCommandLine contains "\\Users\\Public\\" or ProcessCommandLine contains "powershell" or ProcessCommandLine contains "cmd.exe" or ProcessCommandLine contains "mshta" or ProcessCommandLine contains "wscript")

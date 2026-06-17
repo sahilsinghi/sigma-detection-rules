@@ -1,0 +1,32 @@
+<!-- Sample Sysmon EventID 13 - Registry Value Set -->
+<!-- Technique: T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>13</EventID>
+    <Version>2</Version>
+    <Level>4</Level>
+    <Task>13</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T20:45:33.891Z'/>
+    <EventRecordID>53421</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='128'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-02.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='EventType'>SetValue</Data>
+    <Data Name='UtcTime'>2024-01-15 20:45:33.891</Data>
+    <Data Name='ProcessGuid'>{E1F20304-EF01-3456-789A-BC1234567890}</Data>
+    <Data Name='ProcessId'>8834</Data>
+    <Data Name='Image'>C:\Users\alice.jones\AppData\Roaming\WindowsDefender\mswinsvc.exe</Data>
+    <Data Name='TargetObject'>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\WindowsDefenderHelper</Data>
+    <Data Name='Details'>C:\Users\alice.jones\AppData\Roaming\WindowsDefender\mswinsvc.exe --hidden --autostart</Data>
+    <Data Name='User'>CORP\alice.jones</Data>
+  </EventData>
+</Event>

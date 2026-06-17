@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Sensitive Data Staging from Local System Directories -->
+  <!-- Technique: T1005 -->
+  <rule id="108001" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\robocopy\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\xcopy\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\copy\.exe</field>
+    <description>Sigma: Sensitive Data Staging from Local System Directories</description>
+    <mitre><id>T1005</id></mitre>
+    <group>attack.t1005,attack.collection</group>
+  </rule>
+</group>

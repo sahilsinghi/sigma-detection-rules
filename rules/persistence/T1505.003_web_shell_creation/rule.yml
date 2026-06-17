@@ -1,0 +1,44 @@
+title: Web Shell File Written by Web Server Process
+id: fe7a8ddc-581e-4ee0-b776-ef6666a22396
+status: experimental
+description: |
+  Detects web shell creation by monitoring for web-accessible script files
+  (.asp, .aspx, .php, .jsp) written by web server worker processes such as
+  w3wp.exe, httpd.exe, or php-cgi.exe. Web shells provide attackers with
+  persistent remote access and command execution capability through the web server.
+references:
+  - https://attack.mitre.org/techniques/T1505/003/
+  - https://www.microsoft.com/en-us/security/blog/2021/02/11/web-shell-attacks-continue-to-rise/
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_webshell_creation_detect.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1505.003
+  - attack.persistence
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    Image|contains:
+      - '\w3wp.exe'
+      - '\httpd.exe'
+      - '\nginx.exe'
+      - '\php-cgi.exe'
+      - '\php.exe'
+      - '\tomcat'
+    TargetFilename|endswith:
+      - '.asp'
+      - '.aspx'
+      - '.php'
+      - '.jsp'
+      - '.jspx'
+      - '.cfm'
+      - '.ashx'
+      - '.asmx'
+  condition: selection
+falsepositives:
+  - Legitimate content management systems writing server-side scripts via the web interface
+  - Web application deployments using the worker process to write application files
+  - Automated testing frameworks that create temporary script files
+level: critical

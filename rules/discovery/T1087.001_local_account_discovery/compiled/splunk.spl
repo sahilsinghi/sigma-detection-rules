@@ -1,0 +1,1 @@
+Image IN ("*\\net.exe", "*\\net1.exe") CommandLine IN ("* user*", "* localgroup*", "* group*", "* accounts*") NOT CommandLine="*/add*"

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\nmap.exe" or FolderPath endswith "\\netscan.exe" or FolderPath endswith "\\masscan.exe" or FolderPath endswith "\\arp.exe" or FolderPath endswith "\\ping.exe") and (ProcessCommandLine contains "-sn" or ProcessCommandLine contains "-sV" or ProcessCommandLine contains "-sS" or ProcessCommandLine contains " -a " or ProcessCommandLine contains "/L" or ProcessCommandLine contains "-A ")

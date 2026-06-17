@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: DNS Tunneling via Unusually Long DNS Query Names -->
+  <!-- Technique: T1048.003 -->
+  <rule id="100891" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)\..*\[a\-z0\-9\]\{30,\}\..*</field>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)\.dnscat</field>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)\.iodine</field>
+    <description>Sigma: DNS Tunneling via Unusually Long DNS Query Names</description>
+    <mitre><id>T1048.003</id></mitre>
+    <group>attack.t1048.003,attack.exfiltration,attack.command_and_control</group>
+  </rule>
+</group>

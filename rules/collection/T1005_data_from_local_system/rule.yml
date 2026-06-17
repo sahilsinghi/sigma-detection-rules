@@ -1,0 +1,42 @@
+title: Sensitive Data Staging from Local System Directories
+id: 06d5f56a-d43e-4761-a607-7387bcc35bb0
+status: experimental
+description: |
+  Detects staging of sensitive data by monitoring file copy utilities (robocopy,
+  xcopy, copy) accessing sensitive directories such as Documents, Desktop, or
+  critical system files like NTDS.dit and SAM database. Attackers stage collected
+  data before exfiltration, often copying to temp or user-writable directories.
+references:
+  - https://attack.mitre.org/techniques/T1005/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_data_collection.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1005
+  - attack.collection
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\robocopy.exe'
+      - '\xcopy.exe'
+      - '\copy.exe'
+      - '\powershell.exe'
+    CommandLine|contains:
+      - '\Documents'
+      - '\Desktop'
+      - '\NTDS'
+      - '\SAM'
+      - '\Downloads'
+      - 'ntds.dit'
+      - '\Passwords'
+      - '\secret'
+  condition: selection
+falsepositives:
+  - IT staff performing authorized data backup operations
+  - Backup agents copying documents as part of scheduled backup jobs
+  - Data migration scripts moving user data during system transitions
+level: medium

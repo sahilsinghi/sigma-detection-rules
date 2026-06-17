@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\7z.exe OR *\\\\7za.exe OR *\\\\rar.exe OR *\\\\WinRAR.exe OR *\\\\winrar.exe)) AND (winlog.event_data.ProcessCommandLine:(*\\ \\-p* OR *\\ \\-hp* OR *\\/hp*)) AND winlog.event_data.ProcessCommandLine:*\\ a\\ *",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+title: Bash History Manipulation Detected on Linux
+id: 2fda1b20-47ec-445e-850d-e92a790031c8
+status: experimental
+description: |
+  Detects attempts to suppress or manipulate shell history on Linux systems,
+  including setting HISTFILE to /dev/null, zeroing HISTSIZE, unsetting HISTFILE,
+  or truncating the .bash_history file. Attackers use these techniques to cover
+  their tracks and prevent forensic reconstruction of executed commands.
+references:
+  - https://attack.mitre.org/techniques/T1059/004/
+  - https://www.gnu.org/software/bash/manual/html_node/Bash-History-Facilities.html
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_history_tampering.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1059.004
+  - attack.execution
+  - attack.t1070.003
+  - attack.defense_evasion
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+      - 'HISTFILE=/dev/null'
+      - 'HISTSIZE=0'
+      - 'HISTFILESIZE=0'
+      - 'unset HISTFILE'
+      - 'unset HISTSIZE'
+      - '> ~/.bash_history'
+      - '> /root/.bash_history'
+      - 'history -c'
+      - 'history -w /dev/null'
+      - 'set +o history'
+  condition: selection
+falsepositives:
+  - Security tools or scripts that deliberately disable history for sensitive credential entry
+  - Automated CI/CD pipelines that clear history as part of cleanup
+  - Bastion host configurations that disable history for compliance reasons
+level: medium

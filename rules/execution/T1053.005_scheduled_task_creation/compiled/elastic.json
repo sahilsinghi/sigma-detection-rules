@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:*\\\\schtasks.exe AND (winlog.event_data.ProcessCommandLine:*\\/create* AND winlog.event_data.ProcessCommandLine:*\\/sc* AND winlog.event_data.ProcessCommandLine:*\\/tr*)) AND (winlog.event_data.ProcessCommandLine:(*powershell* OR *cmd.exe* OR *wscript* OR *cscript* OR *mshta* OR *regsvr32* OR *rundll32* OR *AppData* OR *Temp*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.RegistryKey:(*\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\* OR *\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\* OR *\\\\SOFTWARE\\\\WOW6432Node\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\* OR *\\\\SOFTWARE\\\\WOW6432Node\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunOnce\\* OR *\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunServices\\* OR *\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\RunServicesOnce\\*)) AND (NOT (winlog.event_data.InitiatingProcessFolderPath:(*\\\\AppData\\\\Local\\\\Programs\\\\* OR *\\\\Program\\ Files\\\\* OR *\\\\Program\\ Files\\ \\(x86\\)\\\\* OR *\\\\Windows\\\\System32\\\\*)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

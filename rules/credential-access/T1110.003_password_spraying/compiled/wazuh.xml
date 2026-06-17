@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Password Spraying via Multiple Failed Logon Attempts -->
+  <!-- Technique: T1110.003 -->
+  <rule id="102124" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.status" type="pcre2">(?i)0xC000006A</field>
+    <field name="win.eventdata.status" type="pcre2">(?i)0xC0000064</field>
+    <field name="win.eventdata.status" type="pcre2">(?i)0xC000006D</field>
+    <description>Sigma: Password Spraying via Multiple Failed Logon Attempts</description>
+    <mitre><id>T1110.003</id></mitre>
+    <group>attack.t1110.003,attack.credential_access</group>
+  </rule>
+</group>

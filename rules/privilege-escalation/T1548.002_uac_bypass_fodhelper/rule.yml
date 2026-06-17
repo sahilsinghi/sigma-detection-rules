@@ -1,0 +1,36 @@
+title: UAC Bypass via Fodhelper Registry Hijacking
+id: 83ee5770-a426-41c1-a6e5-7935f763263f
+status: experimental
+description: |
+  Detects UAC bypass technique using fodhelper.exe (Features on Demand Helper)
+  via hijacking the ms-settings shell open command registry key. When an attacker
+  writes a command to HKCU\Software\Classes\ms-settings\shell\open\command,
+  fodhelper.exe executes it with elevated privileges, bypassing UAC prompts.
+references:
+  - https://attack.mitre.org/techniques/T1548/002/
+  - https://winscripting.blog/2017/05/12/first-entry-welcome-and-uac-bypass/
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_uac_bypass_fodhelper.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1548.002
+  - attack.privilege_escalation
+  - attack.defense_evasion
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_fodhelper:
+    Image|endswith: '\fodhelper.exe'
+  selection_registry:
+    TargetObject|contains: '\SOFTWARE\Classes\ms-settings\shell\open\command'
+  filter_legit:
+    Image|contains:
+      - '\Windows\System32\'
+      - '\Windows\SysWOW64\'
+  condition: selection_fodhelper or (selection_registry and not filter_legit)
+falsepositives:
+  - Legitimate Windows feature management operations by fodhelper.exe itself
+  - Security testing tools and red team exercises (document separately)
+  - Very rare legitimate applications using ms-settings protocol handlers
+level: high

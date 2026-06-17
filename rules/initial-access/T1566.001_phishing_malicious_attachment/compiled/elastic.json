@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.InitiatingProcessFolderPath:(*\\\\WINWORD.EXE OR *\\\\EXCEL.EXE OR *\\\\POWERPNT.EXE OR *\\\\MSPUB.EXE OR *\\\\VISIO.EXE)) AND (winlog.event_data.FolderPath:(*\\\\cmd.exe OR *\\\\powershell.exe OR *\\\\wscript.exe OR *\\\\cscript.exe OR *\\\\mshta.exe OR *\\\\regsvr32.exe OR *\\\\rundll32.exe OR *\\\\certutil.exe))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

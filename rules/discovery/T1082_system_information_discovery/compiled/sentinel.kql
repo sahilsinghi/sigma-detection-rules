@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\systeminfo.exe" or FolderPath endswith "\\whoami.exe" or FolderPath endswith "\\hostname.exe" or FolderPath endswith "\\ipconfig.exe" or FolderPath endswith "\\nltest.exe" or FolderPath endswith "\\net.exe" or FolderPath endswith "\\wmic.exe") and (not(InitiatingProcessFolderPath endswith "\\explorer.exe"))

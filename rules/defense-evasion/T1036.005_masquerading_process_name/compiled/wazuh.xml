@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: System Process Running from Non-Standard Location -->
+  <!-- Technique: T1036.005 -->
+  <rule id="100449" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\svchost\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\lsass\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\csrss\.exe</field>
+    <description>Sigma: System Process Running from Non-Standard Location</description>
+    <mitre><id>T1036.005</id></mitre>
+    <group>attack.t1036.005,attack.defense_evasion</group>
+  </rule>
+</group>

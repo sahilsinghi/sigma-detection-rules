@@ -1,0 +1,37 @@
+title: DNS Tunneling via Unusually Long DNS Query Names
+id: 3ace3762-c28e-4a73-8705-6bbb55eadef3
+status: experimental
+description: |
+  Detects potential DNS tunneling or exfiltration via DNS by identifying DNS
+  queries containing unusually long subdomains or known DNS tunneling tool
+  patterns (dnscat, iodine). DNS tunneling encodes data in DNS query names to
+  bypass network controls, exfiltrate data, or establish covert C2 channels.
+references:
+  - https://attack.mitre.org/techniques/T1048/003/
+  - https://unit42.paloaltonetworks.com/dns-tunneling-how-dns-can-be-abused-by-malicious-actors/
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/dns_query/dns_query_win_susp_long_query.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1048.003
+  - attack.exfiltration
+  - attack.command_and_control
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_long:
+    QueryName|re: '.*[a-z0-9]{30,}.*'
+  selection_tools:
+    QueryName|contains:
+      - '.dnscat'
+      - '.iodine'
+      - 'dnstunnel'
+      - 'dns2tcp'
+      - '.tunnel.'
+  condition: selection_long or selection_tools
+falsepositives:
+  - Content delivery networks (CDNs) with long encoded subdomains
+  - Legitimate services using base64-encoded subdomains for session tracking
+  - DNSSEC or DANE records with long encoded components
+level: medium

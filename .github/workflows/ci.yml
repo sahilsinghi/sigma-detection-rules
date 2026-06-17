@@ -1,0 +1,102 @@
+name: Sigma Rules CI
+
+on:
+  push:
+    branches: ["main", "master"]
+    paths:
+      - "rules/**"
+      - "scripts/**"
+      - "requirements.txt"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: ["main", "master"]
+    paths:
+      - "rules/**"
+      - "scripts/**"
+
+jobs:
+  validate-rules:
+    name: Validate all Sigma rules compile to all 4 SIEM backends
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install pySigma and backends
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Count rule files
+        run: |
+          RULE_COUNT=$(find rules/ -name "rule.yml" | wc -l | tr -d ' ')
+          echo "Found $RULE_COUNT Sigma rules"
+          echo "RULE_COUNT=$RULE_COUNT" >> $GITHUB_ENV
+
+      - name: Convert all rules to all 4 SIEM backends
+        run: |
+          python scripts/convert.py rules/ --quiet
+          echo "Conversion complete"
+
+      - name: Verify compiled outputs exist
+        run: |
+          ERRORS=0
+          while IFS= read -r rule_file; do
+            rule_dir=$(dirname "$rule_file")
+            compiled_dir="$rule_dir/compiled"
+            for backend in splunk.spl sentinel.kql elastic.json wazuh.xml; do
+              if [ ! -f "$compiled_dir/$backend" ]; then
+                echo "MISSING: $compiled_dir/$backend"
+                ERRORS=$((ERRORS + 1))
+              fi
+            done
+          done < <(find rules/ -name "rule.yml")
+          if [ $ERRORS -gt 0 ]; then
+            echo "ERROR: $ERRORS compiled output files missing"
+            exit 1
+          fi
+          echo "All compiled outputs present"
+
+      - name: Validate rule YAML schema
+        run: |
+          python3 - <<'EOF'
+          import yaml
+          import sys
+          from pathlib import Path
+
+          required_fields = ["title", "id", "status", "description", "tags", "logsource", "detection", "level"]
+          errors = []
+
+          for rule_file in sorted(Path("rules").rglob("rule.yml")):
+              with open(rule_file) as f:
+                  rule = yaml.safe_load(f)
+              for field in required_fields:
+                  if field not in rule:
+                      errors.append(f"{rule_file}: missing field '{field}'")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print(f"Schema validation passed: {len(list(Path('rules').rglob('rule.yml')))} rules")
+          EOF
+
+      - name: Generate ATT&CK Navigator layer
+        run: |
+          python scripts/export_navigator.py --quiet
+          echo "Navigator layer generated"
+
+      - name: Summarize results
+        if: always()
+        run: |
+          echo "=== Sigma Rules CI Summary ==="
+          echo "Rules processed: $RULE_COUNT"
+          echo "Backends: Splunk SPL | Sentinel KQL | Elastic DSL | Wazuh XML"
+          find rules/ -name "compiled" -type d | wc -l | xargs echo "Rule folders with compiled outputs:"

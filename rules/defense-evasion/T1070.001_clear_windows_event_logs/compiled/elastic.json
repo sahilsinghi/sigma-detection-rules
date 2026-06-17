@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.channel:Security AND (winlog.event_data.source:WinEventLog\\:Security AND (winlog.event_data.EventCode:(1102 OR 104)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

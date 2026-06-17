@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:*\\\\cmd.exe AND (winlog.event_data.ProcessCommandLine:(*\\/c\\ reg\\ add* OR *\\/c\\ net\\ user* OR *\\/c\\ sc\\ create* OR *whoami\\ \\/priv* OR *\\/c\\ wmic* OR *\\/c\\ powershell*))) AND (NOT (winlog.event_data.InitiatingProcessFolderPath:(*\\\\explorer.exe OR *\\\\cmd.exe OR *\\\\conhost.exe)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.InitiatingProcessFolderPath:(*\\\\powershell.exe OR *\\\\mshta.exe OR *\\\\regsvr32.exe OR *\\\\rundll32.exe OR *\\\\certutil.exe OR *\\\\wscript.exe OR *\\\\cscript.exe)) AND (winlog.event_data.RemotePort:(80 OR 443 OR 8080 OR 8443))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

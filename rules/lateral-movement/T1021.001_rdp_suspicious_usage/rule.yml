@@ -1,0 +1,32 @@
+title: Suspicious RDP Remote Interactive Logon
+id: 9ef2c407-c11a-4047-a4e9-63c32816d563
+status: experimental
+description: |
+  Detects Remote Desktop Protocol (RDP) logon events (LogonType 10) which
+  represent remote interactive sessions. While RDP is legitimate, unexpected
+  RDP sessions from unusual source workstations, during off-hours, or using
+  service/machine accounts can indicate lateral movement by attackers.
+references:
+  - https://attack.mitre.org/techniques/T1021/001/
+  - https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4624
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1021.001
+  - attack.lateral_movement
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  filter_known_admin:
+    TargetUserName|endswith: '$'
+  condition: selection and not filter_known_admin
+falsepositives:
+  - Legitimate administrators using RDP for remote management (expected and documented)
+  - Help desk staff using RDP for user support sessions
+  - Developers accessing remote development environments via RDP
+level: low

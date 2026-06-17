@@ -1,0 +1,1 @@
+source =~ "WinEventLog:Security" and (EventCode in~ ("1102", "104"))

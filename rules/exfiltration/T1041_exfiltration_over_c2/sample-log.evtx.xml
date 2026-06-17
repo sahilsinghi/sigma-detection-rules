@@ -1,0 +1,42 @@
+<!-- Sample Sysmon EventID 3 - Network Connection -->
+<!-- Technique: T1041 - Exfiltration Over C2 Channel -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<!-- Note: powershell.exe connecting outbound on port 4444 (non-standard) is the key indicator -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>3</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>3</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T15:48:09.221Z'/>
+    <EventRecordID>51341</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>FILESERVER-01.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 15:48:09.221</Data>
+    <Data Name='ProcessGuid'>{09ABCDEF-0678-1789-BCDE-567890123456}</Data>
+    <Data Name='ProcessId'>7924</Data>
+    <Data Name='Image'>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+    <Data Name='User'>CORP\alice.jones</Data>
+    <Data Name='Protocol'>tcp</Data>
+    <Data Name='Initiated'>true</Data>
+    <Data Name='SourceIsIpv6'>false</Data>
+    <Data Name='SourceIp'>192.168.1.118</Data>
+    <Data Name='SourceHostname'>FILESERVER-01.corp.local</Data>
+    <Data Name='SourcePort'>55678</Data>
+    <Data Name='SourcePortName'>-</Data>
+    <Data Name='DestinationIsIpv6'>false</Data>
+    <Data Name='DestinationIp'>198.51.100.99</Data>
+    <Data Name='DestinationHostname'>exfil-server.attacker-infra.com</Data>
+    <Data Name='DestinationPort'>4444</Data>
+    <Data Name='DestinationPortName'>-</Data>
+  </EventData>
+</Event>

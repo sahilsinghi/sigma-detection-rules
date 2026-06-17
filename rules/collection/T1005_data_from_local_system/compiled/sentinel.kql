@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\robocopy.exe" or FolderPath endswith "\\xcopy.exe" or FolderPath endswith "\\copy.exe" or FolderPath endswith "\\powershell.exe") and (ProcessCommandLine contains "\\Documents" or ProcessCommandLine contains "\\Desktop" or ProcessCommandLine contains "\\NTDS" or ProcessCommandLine contains "\\SAM" or ProcessCommandLine contains "\\Downloads" or ProcessCommandLine contains "ntds.dit" or ProcessCommandLine contains "\\Passwords" or ProcessCommandLine contains "\\secret")

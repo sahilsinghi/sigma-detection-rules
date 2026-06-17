@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.channel:Security AND (winlog.event_data.source:WinEventLog\\:Security AND (winlog.event_data.LogonType:10 AND winlog.event_data.TargetUserName:svc\\-*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

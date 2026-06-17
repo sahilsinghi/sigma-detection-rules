@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Remote System Discovery via Network Scanning Tools -->
+  <!-- Technique: T1018 -->
+  <rule id="107075" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\nmap\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\netscan\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\masscan\.exe</field>
+    <description>Sigma: Remote System Discovery via Network Scanning Tools</description>
+    <mitre><id>T1018</id></mitre>
+    <group>attack.t1018,attack.discovery</group>
+  </rule>
+</group>

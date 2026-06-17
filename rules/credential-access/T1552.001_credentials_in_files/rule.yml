@@ -1,0 +1,41 @@
+title: Process Accessing Sensitive Credential Files
+id: 55a0241a-8a2e-40cb-a007-03afc09a69c6
+status: experimental
+description: |
+  Detects processes accessing or searching for files commonly containing
+  sensitive credentials, such as unattend.xml, web.config, .env files, SSH
+  private keys, and AWS credential files. Attackers enumerate these files to
+  harvest credentials for lateral movement or privilege escalation.
+references:
+  - https://attack.mitre.org/techniques/T1552/001/
+  - https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/update-windows-settings-and-scripts-create-your-own-answer-file-sxs
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_search_credentials.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1552.001
+  - attack.credential_access
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains:
+      - 'unattend.xml'
+      - 'sysprep.inf'
+      - 'web.config'
+      - 'id_rsa'
+      - '.aws\credentials'
+      - 'secret'
+      - 'password.txt'
+      - 'pass.txt'
+      - 'credentials.xml'
+      - '.htpasswd'
+      - 'vnc.ini'
+      - 'ultravnc.ini'
+  condition: selection
+falsepositives:
+  - Security scanners or vulnerability assessment tools looking for exposed credentials
+  - Configuration management tools (Ansible, Puppet) accessing web.config for deployment
+  - Developers accessing their own SSH keys or .env files in their workstation
+level: medium

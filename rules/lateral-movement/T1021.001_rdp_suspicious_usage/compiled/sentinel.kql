@@ -1,0 +1,1 @@
+source =~ "WinEventLog:Security" and (LogonType == 10 and (not(TargetUserName endswith "$")))

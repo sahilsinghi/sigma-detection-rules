@@ -1,0 +1,38 @@
+title: Windows Defender Disabled via PowerShell
+id: 234d7ca2-0e33-4b92-8af1-937752ec75f2
+status: experimental
+description: |
+  Detects attempts to disable Windows Defender real-time monitoring, IOAV
+  protection, or add exclusion paths using PowerShell Set-MpPreference or
+  Add-MpPreference cmdlets. Attackers disable security tools as a defense
+  evasion step before executing malicious payloads to avoid detection.
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+  - https://docs.microsoft.com/en-us/powershell/module/defender/set-mppreference
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_disable_defender.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1562.001
+  - attack.defense_evasion
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - 'Set-MpPreference -DisableRealtimeMonitoring $true'
+      - 'Set-MpPreference -DisableRealtimeMonitoring 1'
+      - 'Set-MpPreference -DisableIOAVProtection $true'
+      - 'Set-MpPreference -DisableIOAVProtection 1'
+      - 'Set-MpPreference -DisableBehaviorMonitoring $true'
+      - 'Add-MpPreference -ExclusionPath'
+      - 'Add-MpPreference -ExclusionExtension'
+      - 'Set-MpPreference -DisableScriptScanning $true'
+  condition: selection
+falsepositives:
+  - Penetration testers or red team operators documenting security control gaps
+  - Antivirus migration procedures temporarily disabling Defender
+  - Legitimate enterprise policy deployments (should be via GPO, not PowerShell)
+level: high

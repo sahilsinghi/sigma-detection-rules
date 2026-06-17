@@ -1,0 +1,1 @@
+source =~ "WinEventLog:Security" and (EventCode == 4720 and (not(SubjectUserName endswith "$")))

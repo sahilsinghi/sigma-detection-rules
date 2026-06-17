@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\nmap.exe OR *\\\\netscan.exe OR *\\\\masscan.exe OR *\\\\arp.exe OR *\\\\ping.exe)) AND (winlog.event_data.ProcessCommandLine:(*\\-sn* OR *\\-sV* OR *\\-sS* OR *\\ \\-a\\ * OR *\\/L* OR *\\-A\\ *))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

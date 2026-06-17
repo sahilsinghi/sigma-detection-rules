@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Suspicious Process Initiating Outbound Web Connection -->
+  <!-- Technique: T1071.001 -->
+  <rule id="101948" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\mshta\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\regsvr32\.exe</field>
+    <description>Sigma: Suspicious Process Initiating Outbound Web Connection</description>
+    <mitre><id>T1071.001</id></mitre>
+    <group>attack.t1071.001,attack.command_and_control</group>
+  </rule>
+</group>

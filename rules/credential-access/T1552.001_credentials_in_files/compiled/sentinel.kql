@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ProcessCommandLine contains "unattend.xml" or ProcessCommandLine contains "sysprep.inf" or ProcessCommandLine contains "web.config" or ProcessCommandLine contains "id_rsa" or ProcessCommandLine contains ".aws\\credentials" or ProcessCommandLine contains "secret" or ProcessCommandLine contains "password.txt" or ProcessCommandLine contains "pass.txt" or ProcessCommandLine contains "credentials.xml" or ProcessCommandLine contains ".htpasswd" or ProcessCommandLine contains "vnc.ini" or ProcessCommandLine contains "ultravnc.ini"

@@ -1,0 +1,11 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Service Account Remote Interactive Logon Detected -->
+  <!-- Technique: T1078 -->
+  <rule id="108378" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)svc\-</field>
+    <description>Sigma: Service Account Remote Interactive Logon Detected</description>
+    <mitre><id>T1078</id></mitre>
+    <group>attack.t1078,attack.initial_access</group>
+  </rule>
+</group>

@@ -1,0 +1,2 @@
+DeviceNetworkEvents
+| where (InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\curl.exe" or InitiatingProcessFolderPath endswith "\\wget.exe" or InitiatingProcessFolderPath endswith "\\certutil.exe" or InitiatingProcessFolderPath endswith "\\bitsadmin.exe" or InitiatingProcessFolderPath endswith "\\ftp.exe") and (not((RemotePort in~ ("53", "67", "68", "80", "123", "135", "137", "138", "139", "443", "445", "5985", "5986"))))

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where FolderPath endswith "\\powershell.exe" and (ProcessCommandLine contains "-EncodedCommand" or ProcessCommandLine contains "-encodedcommand" or ProcessCommandLine contains " -enc " or ProcessCommandLine contains " -EC " or ProcessCommandLine contains "/enc " or ProcessCommandLine contains "/EncodedCommand" or ProcessCommandLine contains "-e ")

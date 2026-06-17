@@ -1,0 +1,47 @@
+<!-- Sample Windows Security EventID 4624 - Logon -->
+<!-- Technique: T1078 - Valid Accounts -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-A5BA-3E3B0328C30D}'/>
+    <EventID>4624</EventID>
+    <Version>2</Version>
+    <Level>0</Level>
+    <Task>12544</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8020000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T02:47:19.334Z'/>
+    <EventRecordID>1029384</EventRecordID>
+    <Correlation ActivityID='{D4E5F601-4567-89AB-DEF0-123456789012}'/>
+    <Execution ProcessID='672' ThreadID='756'/>
+    <Channel>Security</Channel>
+    <Computer>DC01.corp.local</Computer>
+    <Security/>
+  </System>
+  <EventData>
+    <Data Name='SubjectUserSid'>S-1-0-0</Data>
+    <Data Name='SubjectUserName'>-</Data>
+    <Data Name='SubjectDomainName'>-</Data>
+    <Data Name='SubjectLogonId'>0x0</Data>
+    <Data Name='TargetUserSid'>S-1-5-21-1234567890-1234567890-1234567890-1105</Data>
+    <Data Name='TargetUserName'>svc-backupagent</Data>
+    <Data Name='TargetDomainName'>CORP</Data>
+    <Data Name='TargetLogonId'>0x1a4f62</Data>
+    <Data Name='LogonType'>10</Data>
+    <Data Name='LogonProcessName'>User32</Data>
+    <Data Name='AuthenticationPackageName'>Negotiate</Data>
+    <Data Name='WorkstationName'>WORKSTATION-07</Data>
+    <Data Name='LogonGuid'>{E5F60123-5678-9ABC-EF01-234567890123}</Data>
+    <Data Name='TransmittedServices'>-</Data>
+    <Data Name='LmPackageName'>-</Data>
+    <Data Name='KeyLength'>0</Data>
+    <Data Name='ProcessId'>0x2c8</Data>
+    <Data Name='ProcessName'>C:\Windows\System32\winlogon.exe</Data>
+    <Data Name='IpAddress'>192.168.1.45</Data>
+    <Data Name='IpPort'>49732</Data>
+    <Data Name='ImpersonationLevel'>%%1833</Data>
+    <Data Name='RestrictedAdminMode'>-</Data>
+    <Data Name='RemoteCredentialGuard'>-</Data>
+    <Data Name='ElevatedToken'>%%1842</Data>
+  </EventData>
+</Event>

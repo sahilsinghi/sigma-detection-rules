@@ -1,0 +1,1 @@
+TargetFilename IN ("*.encrypted", "*.locked", "*.crypto", "*.crypt", "*.enc", "*.ransom", "*.wnry", "*.WNCRYPT", "*.locky", "*.cerber", "*.zepto", "*.ryuk") OR (Image="*\\vssadmin.exe" CommandLine="*delete shadows*")

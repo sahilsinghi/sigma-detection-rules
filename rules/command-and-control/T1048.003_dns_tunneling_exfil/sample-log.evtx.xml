@@ -1,0 +1,33 @@
+<!-- Sample Sysmon EventID 22 - DNS Query -->
+<!-- Technique: T1048.003 - Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<!-- Note: The unusually long subdomain containing encoded data is the key indicator -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>22</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>22</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T16:15:44.887Z'/>
+    <EventRecordID>51589</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-17.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 16:15:44.887</Data>
+    <Data Name='ProcessGuid'>{F809ABCD-F567-0678-ABCD-456789012345}</Data>
+    <Data Name='ProcessId'>7823</Data>
+    <Data Name='QueryName'>aGVsbG93b3JsZHRoaXNpc2FiYXNlNjRlbmNvZGVkZG5zcXVlcnlmb3JleGZpbA.c2.attacker-tunnel-domain.com</Data>
+    <Data Name='QueryStatus'>0</Data>
+    <Data Name='QueryResults'>type:  5 exfil-receiver.attacker-tunnel-domain.com;198.51.100.88;</Data>
+    <Data Name='Image'>C:\Windows\Temp\dnscat.exe</Data>
+    <Data Name='User'>CORP\jane.smith</Data>
+  </EventData>
+</Event>

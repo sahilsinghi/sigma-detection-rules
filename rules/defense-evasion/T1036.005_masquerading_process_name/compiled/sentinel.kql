@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\svchost.exe" or FolderPath endswith "\\lsass.exe" or FolderPath endswith "\\csrss.exe" or FolderPath endswith "\\wininit.exe" or FolderPath endswith "\\services.exe" or FolderPath endswith "\\winlogon.exe" or FolderPath endswith "\\smss.exe" or FolderPath endswith "\\taskhost.exe" or FolderPath endswith "\\taskhostw.exe") and (not((FolderPath contains "\\Windows\\System32\\" or FolderPath contains "\\Windows\\SysWOW64\\")))

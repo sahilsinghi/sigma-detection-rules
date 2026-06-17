@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.event_data.FolderPath:*\\\\powershell.exe AND (winlog.event_data.ProcessCommandLine:(*Set\\-MpPreference\\ \\-DisableRealtimeMonitoring\\ $true* OR *Set\\-MpPreference\\ \\-DisableRealtimeMonitoring\\ 1* OR *Set\\-MpPreference\\ \\-DisableIOAVProtection\\ $true* OR *Set\\-MpPreference\\ \\-DisableIOAVProtection\\ 1* OR *Set\\-MpPreference\\ \\-DisableBehaviorMonitoring\\ $true* OR *Add\\-MpPreference\\ \\-ExclusionPath* OR *Add\\-MpPreference\\ \\-ExclusionExtension* OR *Set\\-MpPreference\\ \\-DisableScriptScanning\\ $true*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

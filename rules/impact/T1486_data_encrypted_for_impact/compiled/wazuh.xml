@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Ransomware Activity - File Encryption or Shadow Copy Deletion -->
+  <!-- Technique: T1486 -->
+  <rule id="109139" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\.encrypted</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\.locked</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\.crypto</field>
+    <description>Sigma: Ransomware Activity - File Encryption or Shadow Copy Deletion</description>
+    <mitre><id>T1486</id></mitre>
+    <group>attack.t1486,attack.impact</group>
+  </rule>
+</group>

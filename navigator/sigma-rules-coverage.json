@@ -1,0 +1,664 @@
+{
+  "name": "Sahil Singhi \u2014 Sigma Detection Rules Coverage",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9",
+    "layer": "4.5"
+  },
+  "domain": "mitre-attack",
+  "description": "ATT&CK technique coverage for sigma-detection-rules repository. 31 rules covering 32 techniques. github.com/sahilsinghi/sigma-detection-rules",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1005",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1005:\n  - Sensitive Data Staging from Local System Directories",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1560.001:\n  - Data Archival with Password Protection via Compression Tools",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1048.003:\n  - DNS Tunneling via Unusually Long DNS Query Names",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1071.001:\n  - Suspicious Process Initiating Outbound Web Connection",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1003.001:\n  - LSASS Memory Access with Suspicious Granted Access Rights",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1110.003:\n  - Password Spraying via Multiple Failed Logon Attempts",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1552.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1552.001:\n  - Process Accessing Sensitive Credential Files",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1558.003:\n  - Kerberoasting - TGS Request with RC4 Encryption",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.005",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1036.005:\n  - System Process Running from Non-Standard Location",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1070.001:\n  - Windows Security or System Event Log Cleared",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1562.001:\n  - Windows Defender Disabled via PowerShell",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1018",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1018:\n  - Remote System Discovery via Network Scanning Tools",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1082:\n  - System Information Discovery via Built-in Tools",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1087.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1087.001:\n  - Local Account Enumeration via Net Commands",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1053.005:\n  - Suspicious Scheduled Task Creation via schtasks.exe",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1059.001:\n  - PowerShell Encoded Command Execution",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1059.003:\n  - Suspicious CMD Execution from Non-Standard Parent Process",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1059.004:\n  - Bash History Manipulation Detected on Linux",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1070.003:\n  - Bash History Manipulation Detected on Linux",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1041:\n  - Exfiltration via Suspicious Process Outbound Network Connection",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1486:\n  - Ransomware Activity - File Encryption or Shadow Copy Deletion",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1078:\n  - Service Account Remote Interactive Logon Detected",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1566.001:\n  - Office Application Spawning Suspicious Child Process",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1021.001:\n  - Suspicious RDP Remote Interactive Logon",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1021.002:\n  - Administrative Share Access via SMB",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1570",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1570:\n  - Lateral Tool Transfer via SMB Share Copy Commands",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1136.001:\n  - Local User Account Created",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1505.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1505.003:\n  - Web Shell File Written by Web Server Process",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1543.003:\n  - Suspicious Windows Service Creation",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1547.001:\n  - Persistence via Registry Run Keys",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1055.001",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1055.001:\n  - Process Injection via CreateRemoteThread into System Process",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1548.002",
+      "score": 1,
+      "color": "#ffffb2",
+      "comment": "Rules covering T1548.002:\n  - UAC Bypass via Fodhelper Registry Hijacking",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "rule_count",
+          "value": "1"
+        },
+        {
+          "name": "sigma_repo",
+          "value": "github.com/sahilsinghi/sigma-detection-rules"
+        }
+      ],
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffb2",
+      "#bd0026"
+    ],
+    "minValue": 0,
+    "maxValue": 5
+  },
+  "legendItems": [
+    {
+      "label": "1 rule",
+      "color": "#ffffb2"
+    },
+    {
+      "label": "2 rules",
+      "color": "#fecc5c"
+    },
+    {
+      "label": "3 rules",
+      "color": "#fd8d3c"
+    },
+    {
+      "label": "4 rules",
+      "color": "#f03b20"
+    },
+    {
+      "label": "5+ rules",
+      "color": "#bd0026"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "author",
+      "value": "Sahil Singhi"
+    },
+    {
+      "name": "repo",
+      "value": "github.com/sahilsinghi/sigma-detection-rules"
+    },
+    {
+      "name": "total_rules",
+      "value": "31"
+    },
+    {
+      "name": "total_techniques",
+      "value": "32"
+    }
+  ],
+  "links": [
+    {
+      "label": "Sigma Rules Repo",
+      "url": "https://github.com/sahilsinghi/sigma-detection-rules"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#1a1a2e",
+  "selectTechniquesAcrossTactics": false,
+  "selectSubtechniquesWithParent": false
+}

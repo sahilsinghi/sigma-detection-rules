@@ -1,0 +1,34 @@
+<!-- Sample Windows Security EventID 5140 - A network share object was accessed -->
+<!-- Technique: T1021.002 - Remote Services: SMB/Windows Admin Shares -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-A5BA-3E3B0328C30D}'/>
+    <EventID>5140</EventID>
+    <Version>1</Version>
+    <Level>0</Level>
+    <Task>12808</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8020000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T13:44:21.889Z'/>
+    <EventRecordID>1067834</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='156'/>
+    <Channel>Security</Channel>
+    <Computer>WORKSTATION-15.corp.local</Computer>
+    <Security/>
+  </System>
+  <EventData>
+    <Data Name='SubjectUserSid'>S-1-5-21-1234567890-1234567890-1234567890-1103</Data>
+    <Data Name='SubjectUserName'>john.doe</Data>
+    <Data Name='SubjectDomainName'>CORP</Data>
+    <Data Name='SubjectLogonId'>0x7f3a9</Data>
+    <Data Name='ObjectType'>File</Data>
+    <Data Name='IpAddress'>192.168.1.105</Data>
+    <Data Name='IpPort'>49231</Data>
+    <Data Name='ShareName'>\\*\C$</Data>
+    <Data Name='ShareLocalPath'>\??\C:\</Data>
+    <Data Name='AccessMask'>0x1</Data>
+    <Data Name='AccessList'>%%4416</Data>
+  </EventData>
+</Event>

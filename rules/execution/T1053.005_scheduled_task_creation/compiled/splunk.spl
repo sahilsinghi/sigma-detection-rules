@@ -1,0 +1,1 @@
+Image="*\\schtasks.exe" CommandLine="*/create*" CommandLine="*/sc*" CommandLine="*/tr*" CommandLine IN ("*powershell*", "*cmd.exe*", "*wscript*", "*cscript*", "*mshta*", "*regsvr32*", "*rundll32*", "*AppData*", "*Temp*")

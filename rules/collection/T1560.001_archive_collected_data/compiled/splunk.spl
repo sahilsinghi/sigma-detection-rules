@@ -1,0 +1,1 @@
+Image IN ("*\\7z.exe", "*\\7za.exe", "*\\rar.exe", "*\\WinRAR.exe", "*\\winrar.exe") CommandLine IN ("* -p*", "* -hp*", "*/hp*") CommandLine="* a *"

@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: UAC Bypass via Fodhelper Registry Hijacking -->
+  <!-- Technique: T1548.002 -->
+  <rule id="100443" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\fodhelper\.exe</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\SOFTWARE\\Classes\\ms\-settings\\shell\\open\\command</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\Windows\\System32\\</field>
+    <description>Sigma: UAC Bypass via Fodhelper Registry Hijacking</description>
+    <mitre><id>T1548.002</id></mitre>
+    <group>attack.t1548.002,attack.privilege_escalation,attack.defense_evasion</group>
+  </rule>
+</group>

@@ -1,0 +1,11 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Suspicious RDP Remote Interactive Logon -->
+  <!-- Technique: T1021.001 -->
+  <rule id="101117" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)\$</field>
+    <description>Sigma: Suspicious RDP Remote Interactive Logon</description>
+    <mitre><id>T1021.001</id></mitre>
+    <group>attack.t1021.001,attack.lateral_movement</group>
+  </rule>
+</group>

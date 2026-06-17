@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*\\\\systeminfo.exe OR *\\\\whoami.exe OR *\\\\hostname.exe OR *\\\\ipconfig.exe OR *\\\\nltest.exe OR *\\\\net.exe OR *\\\\wmic.exe)) AND (NOT winlog.event_data.InitiatingProcessFolderPath:*\\\\explorer.exe)",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

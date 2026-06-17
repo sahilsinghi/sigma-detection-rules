@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4625 LogonType=3 Status IN ("0xC000006A", "0xC0000064", "0xC000006D", "0xC0000234")

@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.event_data.FolderPath:*\\\\powershell.exe AND (winlog.event_data.ProcessCommandLine:(*\\-EncodedCommand* OR *\\-encodedcommand* OR *\\ \\-enc\\ * OR *\\ \\-EC\\ * OR *\\/enc\\ * OR *\\/EncodedCommand* OR *\\-e\\ *))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+title: Password Spraying via Multiple Failed Logon Attempts
+id: ba0c0314-4d3f-4e93-8aea-c3eed7612e4a
+status: experimental
+description: |
+  Detects password spraying attacks by identifying multiple failed network logon
+  attempts (EventID 4625) with status codes indicating wrong password or invalid
+  username. Password spraying uses a single password against many accounts to
+  avoid lockout thresholds, making it harder to detect than brute-force attacks.
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+  - https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+  - https://www.microsoft.com/en-us/security/blog/2020/04/23/protecting-organization-password-spray-attacks/
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1110.003
+  - attack.credential_access
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType: 3
+    Status:
+      - '0xC000006A'
+      - '0xC0000064'
+      - '0xC000006D'
+      - '0xC0000234'
+  condition: selection
+falsepositives:
+  - Users who have forgotten their password attempting to log in multiple times
+  - Misconfigured service accounts with expired passwords repeatedly failing
+  - Load testing tools targeting authentication endpoints
+level: medium

@@ -1,0 +1,36 @@
+<!-- Sample Sysmon EventID 10 - Process Access -->
+<!-- Technique: T1003.001 - OS Credential Dumping: LSASS Memory -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>10</EventID>
+    <Version>3</Version>
+    <Level>4</Level>
+    <Task>10</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T19:11:33.224Z'/>
+    <EventRecordID>52891</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-12.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 19:11:33.224</Data>
+    <Data Name='SourceProcessGuid'>{B4C5D6E7-B012-EF01-2345-678901234567}</Data>
+    <Data Name='SourceProcessId'>9124</Data>
+    <Data Name='SourceThreadId'>6234</Data>
+    <Data Name='SourceImage'>C:\Users\john.doe\AppData\Local\Temp\mimikatz.exe</Data>
+    <Data Name='TargetProcessGuid'>{C5D6E7F8-C123-F012-3456-789012345678}</Data>
+    <Data Name='TargetProcessId'>676</Data>
+    <Data Name='TargetImage'>C:\Windows\System32\lsass.exe</Data>
+    <Data Name='GrantedAccess'>0x1410</Data>
+    <Data Name='CallTrace'>C:\Windows\SYSTEM32\ntdll.dll+9d364|C:\Windows\System32\KERNELBASE.dll+2b62e|UNKNOWN(0000000000000000)</Data>
+    <Data Name='SourceUser'>CORP\john.doe</Data>
+    <Data Name='TargetUser'>NT AUTHORITY\SYSTEM</Data>
+  </EventData>
+</Event>

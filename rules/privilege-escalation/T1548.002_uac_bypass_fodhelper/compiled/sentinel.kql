@@ -1,0 +1,2 @@
+DeviceRegistryEvents
+| where InitiatingProcessFolderPath endswith "\\fodhelper.exe" or (RegistryKey contains "\\SOFTWARE\\Classes\\ms-settings\\shell\\open\\command" and (not((InitiatingProcessFolderPath contains "\\Windows\\System32\\" or InitiatingProcessFolderPath contains "\\Windows\\SysWOW64\\"))))

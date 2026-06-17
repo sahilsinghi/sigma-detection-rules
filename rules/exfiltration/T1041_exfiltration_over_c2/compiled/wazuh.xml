@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Exfiltration via Suspicious Process Outbound Network Connection -->
+  <!-- Technique: T1041 -->
+  <rule id="101089" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\curl\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\wget\.exe</field>
+    <description>Sigma: Exfiltration via Suspicious Process Outbound Network Connection</description>
+    <mitre><id>T1041</id></mitre>
+    <group>attack.t1041,attack.exfiltration</group>
+  </rule>
+</group>

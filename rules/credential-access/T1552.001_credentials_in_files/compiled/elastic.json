@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.event_data.ProcessCommandLine:(*unattend.xml* OR *sysprep.inf* OR *web.config* OR *id_rsa* OR *.aws\\\\credentials* OR *secret* OR *password.txt* OR *pass.txt* OR *credentials.xml* OR *.htpasswd* OR *vnc.ini* OR *ultravnc.ini*)",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

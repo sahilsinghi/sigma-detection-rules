@@ -1,0 +1,41 @@
+title: Data Archival with Password Protection via Compression Tools
+id: 8cd02fd6-15b5-46ab-a051-f60a74232da5
+status: experimental
+description: |
+  Detects use of archiving tools (7-Zip, WinRAR) with password protection flags
+  which is commonly used by attackers to compress and encrypt collected data before
+  exfiltration. Password-protected archives help evade data loss prevention (DLP)
+  solutions and make content inspection difficult for security tools.
+references:
+  - https://attack.mitre.org/techniques/T1560/001/
+  - https://www.7-zip.org/faq.html
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_compression_tool_usage.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1560.001
+  - attack.collection
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tools:
+    Image|endswith:
+      - '\7z.exe'
+      - '\7za.exe'
+      - '\rar.exe'
+      - '\WinRAR.exe'
+      - '\winrar.exe'
+  selection_password:
+    CommandLine|contains:
+      - ' -p'
+      - ' -hp'
+      - '/hp'
+  selection_add:
+    CommandLine|contains: ' a '
+  condition: selection_tools and selection_password and selection_add
+falsepositives:
+  - Legitimate use of password-protected archives for secure file transfer by business users
+  - IT security practices requiring encrypted archives for sensitive data transport
+  - Backup solutions that compress and encrypt data with passwords
+level: medium

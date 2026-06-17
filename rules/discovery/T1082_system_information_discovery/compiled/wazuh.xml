@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: System Information Discovery via Built-in Tools -->
+  <!-- Technique: T1082 -->
+  <rule id="105812" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\systeminfo\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\whoami\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\hostname\.exe</field>
+    <description>Sigma: System Information Discovery via Built-in Tools</description>
+    <mitre><id>T1082</id></mitre>
+    <group>attack.t1082,attack.discovery</group>
+  </rule>
+</group>

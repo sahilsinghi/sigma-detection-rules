@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.InitiatingProcessFolderPath:(*\\\\powershell.exe OR *\\\\curl.exe OR *\\\\wget.exe OR *\\\\certutil.exe OR *\\\\bitsadmin.exe OR *\\\\ftp.exe)) AND (NOT (winlog.event_data.RemotePort:(53 OR 67 OR 68 OR 80 OR 123 OR 135 OR 137 OR 138 OR 139 OR 443 OR 445 OR 5985 OR 5986)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

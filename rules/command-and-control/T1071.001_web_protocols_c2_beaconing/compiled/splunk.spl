@@ -1,0 +1,1 @@
+Image IN ("*\\powershell.exe", "*\\mshta.exe", "*\\regsvr32.exe", "*\\rundll32.exe", "*\\certutil.exe", "*\\wscript.exe", "*\\cscript.exe") DestinationPort IN (80, 443, 8080, 8443) Initiated="true"

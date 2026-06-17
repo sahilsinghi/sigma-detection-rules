@@ -1,0 +1,1 @@
+(Image="*\\sc.exe" CommandLine="*create*") OR (Image="*\\powershell.exe" CommandLine="*New-Service*") CommandLine IN ("*AppData*", "*\\Temp\\*", "*\\Users\\Public\\*", "*powershell*", "*cmd.exe*", "*mshta*", "*wscript*")

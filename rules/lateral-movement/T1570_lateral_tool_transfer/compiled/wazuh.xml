@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Lateral Tool Transfer via SMB Share Copy Commands -->
+  <!-- Technique: T1570 -->
+  <rule id="105507" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\cmd\.exe</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)net\ use\ \\\\\\\\</field>
+    <description>Sigma: Lateral Tool Transfer via SMB Share Copy Commands</description>
+    <mitre><id>T1570</id></mitre>
+    <group>attack.t1570,attack.lateral_movement</group>
+  </rule>
+</group>

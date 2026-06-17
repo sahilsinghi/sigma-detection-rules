@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Persistence via Registry Run Keys -->
+  <!-- Technique: T1547.001 -->
+  <rule id="104055" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce\\</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run\\</field>
+    <description>Sigma: Persistence via Registry Run Keys</description>
+    <mitre><id>T1547.001</id></mitre>
+    <group>attack.t1547.001,attack.persistence</group>
+  </rule>
+</group>

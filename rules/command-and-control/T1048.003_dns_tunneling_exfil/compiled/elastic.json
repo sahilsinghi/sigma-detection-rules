@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "dns.question.name:SigmaRegularExpression\\(regexp\\=SigmaString\\(\\['.',\\ \\<SpecialChars.WILDCARD_MULTI\\:\\ 1\\>,\\ '\\[a\\-z0\\-9\\]\\{30,\\}.',\\ \\<SpecialChars.WILDCARD_MULTI\\:\\ 1\\>\\]\\),\\ flags\\=set\\(\\)\\) OR (dns.question.name:(*.dnscat* OR *.iodine* OR *dnstunnel* OR *dns2tcp* OR *.tunnel.*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

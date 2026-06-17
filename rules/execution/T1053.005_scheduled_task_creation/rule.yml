@@ -1,0 +1,45 @@
+title: Suspicious Scheduled Task Creation via schtasks.exe
+id: 4bfea411-a334-4f65-ab62-8bf87c36a153
+status: experimental
+description: |
+  Detects the creation of scheduled tasks using schtasks.exe with common
+  persistence-related arguments. Attackers frequently use scheduled tasks to
+  maintain persistent access, execute payloads at startup, or run malware at
+  regular intervals while blending in with legitimate administrative activity.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_creation.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1053.005
+  - attack.execution
+  - attack.persistence
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains|all:
+      - '/create'
+      - '/sc'
+      - '/tr'
+  suspicious_indicators:
+    CommandLine|contains:
+      - 'powershell'
+      - 'cmd.exe'
+      - 'wscript'
+      - 'cscript'
+      - 'mshta'
+      - 'regsvr32'
+      - 'rundll32'
+      - 'AppData'
+      - 'Temp'
+  condition: selection and suspicious_indicators
+falsepositives:
+  - Legitimate software installers that create scheduled tasks for updates (e.g., antivirus, browsers)
+  - IT administrators creating maintenance tasks via scripts
+  - Software deployment solutions (SCCM, Intune) creating management tasks
+level: medium

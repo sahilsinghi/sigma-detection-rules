@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "((winlog.event_data.FolderPath:*\\\\sc.exe AND winlog.event_data.ProcessCommandLine:*create*) OR (winlog.event_data.FolderPath:*\\\\powershell.exe AND winlog.event_data.ProcessCommandLine:*New\\-Service*)) AND (winlog.event_data.ProcessCommandLine:(*AppData* OR *\\\\Temp\\\\* OR *\\\\Users\\\\Public\\\\* OR *powershell* OR *cmd.exe* OR *mshta* OR *wscript*))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

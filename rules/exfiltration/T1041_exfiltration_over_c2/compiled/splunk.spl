@@ -1,0 +1,1 @@
+Image IN ("*\\powershell.exe", "*\\curl.exe", "*\\wget.exe", "*\\certutil.exe", "*\\bitsadmin.exe", "*\\ftp.exe") Initiated="true" NOT (DestinationPort IN (53, 67, 68, 80, 123, 135, 137, 138, 139, 443, 445, 5985, 5986))

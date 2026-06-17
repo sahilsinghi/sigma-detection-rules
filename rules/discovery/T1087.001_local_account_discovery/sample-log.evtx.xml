@@ -1,0 +1,46 @@
+<!-- Sample Sysmon EventID 1 - Process Creation -->
+<!-- Technique: T1087.001 - Account Discovery: Local Account -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>1</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>1</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T12:07:29.448Z'/>
+    <EventRecordID>50812</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-14.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 12:07:29.448</Data>
+    <Data Name='ProcessGuid'>{1A2B3C4D-1234-3456-7890-12345678901A}</Data>
+    <Data Name='ProcessId'>4532</Data>
+    <Data Name='Image'>C:\Windows\System32\net.exe</Data>
+    <Data Name='FileVersion'>10.0.19041.1</Data>
+    <Data Name='Description'>Net Command</Data>
+    <Data Name='Product'>Microsoft® Windows® Operating System</Data>
+    <Data Name='Company'>Microsoft Corporation</Data>
+    <Data Name='OriginalFileName'>net.exe</Data>
+    <Data Name='CommandLine'>net user</Data>
+    <Data Name='CurrentDirectory'>C:\Windows\Temp\</Data>
+    <Data Name='User'>CORP\alice.jones</Data>
+    <Data Name='LogonGuid'>{2B3C4D5E-2345-4567-8901-234567890123}</Data>
+    <Data Name='LogonId'>0x8c4d3</Data>
+    <Data Name='TerminalSessionId'>1</Data>
+    <Data Name='IntegrityLevel'>Medium</Data>
+    <Data Name='Hashes'>MD5=AABB1122CCDD3344EEFF5566778899AA,SHA256=1A2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D7E8F9A0B1C2D3E4F5A6B7C8D9E0F1A2B</Data>
+    <Data Name='ParentProcessGuid'>{3C4D5E6F-3456-5678-9012-34567890123B}</Data>
+    <Data Name='ParentProcessId'>7712</Data>
+    <Data Name='ParentImage'>C:\Users\alice.jones\AppData\Local\Temp\beacon.exe</Data>
+    <Data Name='ParentCommandLine'>beacon.exe</Data>
+    <Data Name='ParentUser'>CORP\alice.jones</Data>
+  </EventData>
+</Event>

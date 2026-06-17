@@ -1,0 +1,42 @@
+title: Remote System Discovery via Network Scanning Tools
+id: 65d0a920-d883-4d99-9532-1e69c8c46421
+status: experimental
+description: |
+  Detects use of network scanning and host discovery tools including nmap, arp,
+  and ping with sweep or scan arguments. Attackers perform remote system discovery
+  to map the network, identify live hosts, open services, and pivot targets for
+  lateral movement within the compromised environment.
+references:
+  - https://attack.mitre.org/techniques/T1018/
+  - https://nmap.org/book/man.html
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_network_scan.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1018
+  - attack.discovery
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tools:
+    Image|endswith:
+      - '\nmap.exe'
+      - '\netscan.exe'
+      - '\masscan.exe'
+      - '\arp.exe'
+      - '\ping.exe'
+  selection_args:
+    CommandLine|contains:
+      - '-sn'
+      - '-sV'
+      - '-sS'
+      - ' -a '
+      - '/L'
+      - '-A '
+  condition: selection_tools and selection_args
+falsepositives:
+  - Network administrators performing authorized network audits or inventory scans
+  - IT monitoring tools that ping hosts for availability checks
+  - Vulnerability scanners (Nessus, Qualys) running authorized scans
+level: medium

@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where ProcessCommandLine contains "HISTFILE=/dev/null" or ProcessCommandLine contains "HISTSIZE=0" or ProcessCommandLine contains "HISTFILESIZE=0" or ProcessCommandLine contains "unset HISTFILE" or ProcessCommandLine contains "unset HISTSIZE" or ProcessCommandLine contains "> ~/.bash_history" or ProcessCommandLine contains "> /root/.bash_history" or ProcessCommandLine contains "history -c" or ProcessCommandLine contains "history -w /dev/null" or ProcessCommandLine contains "set +o history"

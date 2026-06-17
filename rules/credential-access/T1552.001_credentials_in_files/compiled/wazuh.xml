@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Process Accessing Sensitive Credential Files -->
+  <!-- Technique: T1552.001 -->
+  <rule id="100757" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)unattend\.xml</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)sysprep\.inf</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)web\.config</field>
+    <description>Sigma: Process Accessing Sensitive Credential Files</description>
+    <mitre><id>T1552.001</id></mitre>
+    <group>attack.t1552.001,attack.credential_access</group>
+  </rule>
+</group>

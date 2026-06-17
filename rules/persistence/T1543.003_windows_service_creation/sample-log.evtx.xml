@@ -1,0 +1,46 @@
+<!-- Sample Sysmon EventID 1 - Process Creation -->
+<!-- Technique: T1543.003 - Create or Modify System Process: Windows Service -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>1</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>1</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T22:08:51.334Z'/>
+    <EventRecordID>54892</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>SERVER-01.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 22:08:51.334</Data>
+    <Data Name='ProcessGuid'>{F2031405-F012-4567-89AB-CD1234567890}</Data>
+    <Data Name='ProcessId'>9912</Data>
+    <Data Name='Image'>C:\Windows\System32\sc.exe</Data>
+    <Data Name='FileVersion'>10.0.19041.1</Data>
+    <Data Name='Description'>Service Control Manager Configuration Tool</Data>
+    <Data Name='Product'>Microsoft® Windows® Operating System</Data>
+    <Data Name='Company'>Microsoft Corporation</Data>
+    <Data Name='OriginalFileName'>sc.exe</Data>
+    <Data Name='CommandLine'>sc.exe create "WindowsUpdateSvc" binPath= "C:\Users\Public\Downloads\svchosts.exe -k netsvcs" start= auto DisplayName= "Windows Update Service"</Data>
+    <Data Name='CurrentDirectory'>C:\Windows\Temp\</Data>
+    <Data Name='User'>NT AUTHORITY\SYSTEM</Data>
+    <Data Name='LogonGuid'>{00000000-0000-0000-0000-000000000000}</Data>
+    <Data Name='LogonId'>0x3e7</Data>
+    <Data Name='TerminalSessionId'>0</Data>
+    <Data Name='IntegrityLevel'>System</Data>
+    <Data Name='Hashes'>MD5=4FDEF5A4C36D3BA3E3FEAE6A52B6A341,SHA256=D0E1F2A3B4C5D6E7F8091011121314151617181920212223242526272829303132</Data>
+    <Data Name='ParentProcessGuid'>{031425B6-0123-5678-9ABC-DE1234567890}</Data>
+    <Data Name='ParentProcessId'>3924</Data>
+    <Data Name='ParentImage'>C:\Windows\System32\cmd.exe</Data>
+    <Data Name='ParentCommandLine'>cmd.exe /c install_backdoor.bat</Data>
+    <Data Name='ParentUser'>NT AUTHORITY\SYSTEM</Data>
+  </EventData>
+</Event>

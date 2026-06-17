@@ -1,0 +1,45 @@
+title: Ransomware Activity - File Encryption or Shadow Copy Deletion
+id: a5ca0561-7cf1-4b04-b361-123f9607c2eb
+status: experimental
+description: |
+  Detects ransomware indicators including creation of files with known ransomware
+  extensions (.encrypted, .locked, .wnry, .WNCRYPT) or deletion of volume shadow
+  copies via vssadmin.exe. Shadow copy deletion is a nearly universal ransomware
+  pre-encryption step to prevent recovery, and mass file extension changes indicate
+  active encryption of victim files.
+references:
+  - https://attack.mitre.org/techniques/T1486/
+  - https://www.cisa.gov/ransomware
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_ransomware_extensions.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1486
+  - attack.impact
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_extensions:
+    TargetFilename|endswith:
+      - '.encrypted'
+      - '.locked'
+      - '.crypto'
+      - '.crypt'
+      - '.enc'
+      - '.ransom'
+      - '.wnry'
+      - '.WNCRYPT'
+      - '.locky'
+      - '.cerber'
+      - '.zepto'
+      - '.ryuk'
+  selection_vss:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains: 'delete shadows'
+  condition: selection_extensions or selection_vss
+falsepositives:
+  - Legitimate encryption software that uses .enc or .crypt extensions (verify vendor)
+  - Security tools creating test files with these extensions for detection validation
+  - IT-managed encryption solutions that legitimately rename files with custom extensions
+level: critical

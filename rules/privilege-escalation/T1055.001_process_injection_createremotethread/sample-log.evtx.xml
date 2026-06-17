@@ -1,0 +1,37 @@
+<!-- Sample Sysmon EventID 8 - CreateRemoteThread -->
+<!-- Technique: T1055.001 - Process Injection: Dynamic-link Library Injection -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>8</EventID>
+    <Version>2</Version>
+    <Level>4</Level>
+    <Task>8</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T17:42:09.883Z'/>
+    <EventRecordID>51891</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>WORKSTATION-08.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 17:42:09.883</Data>
+    <Data Name='SourceProcessGuid'>{36475869-3456-89AB-CDEF-012345678901}</Data>
+    <Data Name='SourceProcessId'>8912</Data>
+    <Data Name='SourceImage'>C:\Users\john.doe\AppData\Roaming\Microsoft\Windows\malware.exe</Data>
+    <Data Name='TargetProcessGuid'>{47586970-4567-9ABC-DEF0-123456789012}</Data>
+    <Data Name='TargetProcessId'>676</Data>
+    <Data Name='TargetImage'>C:\Windows\System32\lsass.exe</Data>
+    <Data Name='NewThreadId'>2481</Data>
+    <Data Name='StartAddress'>0x00007FFAB1234567</Data>
+    <Data Name='StartModule'>-</Data>
+    <Data Name='StartFunction'>-</Data>
+    <Data Name='SourceUser'>CORP\john.doe</Data>
+    <Data Name='TargetUser'>NT AUTHORITY\SYSTEM</Data>
+  </EventData>
+</Event>

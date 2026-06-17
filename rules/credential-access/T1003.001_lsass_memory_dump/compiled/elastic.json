@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.TargetImage:*\\\\lsass.exe AND (winlog.event_data.GrantedAccess:(*0x1010* OR *0x1410* OR *0x147a* OR *0x1fffff* OR *0x1f3fff* OR *0x143a*))) AND (NOT (process.executable:(*\\\\Windows\\\\System32\\\\* OR *\\\\Windows\\\\SysWOW64\\\\* OR *\\\\Windows\\\\CCM\\\\*)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

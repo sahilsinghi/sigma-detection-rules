@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.channel:Security AND (winlog.event_data.source:WinEventLog\\:Security AND (winlog.event_data.EventCode:4720 AND (NOT user.name:*$)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

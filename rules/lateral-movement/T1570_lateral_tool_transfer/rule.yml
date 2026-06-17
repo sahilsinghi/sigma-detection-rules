@@ -1,0 +1,37 @@
+title: Lateral Tool Transfer via SMB Share Copy Commands
+id: 14dfbdc1-4ca3-40ee-8de1-da21f1aad9ca
+status: experimental
+description: |
+  Detects copying of files to or from remote SMB shares using command-line tools
+  such as net use, copy, xcopy, or robocopy with UNC paths. Attackers use this
+  technique to transfer exploitation tools, malware payloads, and collected data
+  across the network using legitimate Windows utilities.
+references:
+  - https://attack.mitre.org/techniques/T1570/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_copy_lateral_movement.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1570
+  - attack.lateral_movement
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+    CommandLine|contains:
+      - 'net use \\\\'
+      - 'copy \\\\'
+      - 'xcopy \\\\'
+      - 'robocopy \\\\'
+      - 'move \\\\'
+  condition: selection
+falsepositives:
+  - IT administrators copying files to remote shares for deployment purposes
+  - Backup solutions that use robocopy for network backup operations
+  - File synchronization scripts using copy or robocopy over UNC paths
+level: medium

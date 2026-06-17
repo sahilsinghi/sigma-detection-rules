@@ -1,0 +1,1 @@
+Image IN ("*\\systeminfo.exe", "*\\whoami.exe", "*\\hostname.exe", "*\\ipconfig.exe", "*\\nltest.exe", "*\\net.exe", "*\\wmic.exe") NOT ParentImage="*\\explorer.exe"

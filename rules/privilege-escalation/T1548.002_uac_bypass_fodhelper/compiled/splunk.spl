@@ -1,0 +1,1 @@
+Image="*\\fodhelper.exe" OR (TargetObject="*\\SOFTWARE\\Classes\\ms-settings\\shell\\open\\command*" NOT (Image IN ("*\\Windows\\System32\\*", "*\\Windows\\SysWOW64\\*")))

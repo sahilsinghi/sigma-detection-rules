@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.TargetImage:(*\\\\lsass.exe OR *\\\\svchost.exe OR *\\\\winlogon.exe OR *\\\\explorer.exe OR *\\\\csrss.exe OR *\\\\wininit.exe OR *\\\\services.exe)) AND (NOT (process.executable:(*\\\\Windows\\\\System32\\\\* OR *\\\\Windows\\\\SysWOW64\\\\*)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

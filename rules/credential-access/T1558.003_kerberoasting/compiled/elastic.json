@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "winlog.channel:Security AND (winlog.event_data.source:WinEventLog\\:Security AND ((winlog.event_data.EventCode:4769 AND winlog.event_data.TicketEncryptionType:0x17) AND (NOT service.name:*$) AND (NOT service.name:*krbtgt*)))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

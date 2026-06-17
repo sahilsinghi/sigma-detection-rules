@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Suspicious Windows Service Creation -->
+  <!-- Technique: T1543.003 -->
+  <rule id="107265" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\sc\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)create</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\powershell\.exe</field>
+    <description>Sigma: Suspicious Windows Service Creation</description>
+    <mitre><id>T1543.003</id></mitre>
+    <group>attack.t1543.003,attack.persistence</group>
+  </rule>
+</group>

@@ -1,0 +1,1 @@
+Image="*\\cmd.exe" CommandLine IN ("*/c reg add*", "*/c net user*", "*/c sc create*", "*whoami /priv*", "*/c wmic*", "*/c powershell*") NOT (ParentImage IN ("*\\explorer.exe", "*\\cmd.exe", "*\\conhost.exe"))

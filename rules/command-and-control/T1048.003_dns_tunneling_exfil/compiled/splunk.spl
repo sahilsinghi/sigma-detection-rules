@@ -1,0 +1,4 @@
+
+| rex field=QueryName "(?<QueryNameMatch>.*[a-z0-9]{30,}.*)"
+| eval QueryNameCondition=if(isnotnull(QueryNameMatch), "true", "false")
+| search QueryNameCondition="true" OR QueryName IN ("*.dnscat*", "*.iodine*", "*dnstunnel*", "*dns2tcp*", "*.tunnel.*")

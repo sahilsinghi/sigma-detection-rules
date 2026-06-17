@@ -1,0 +1,13 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Suspicious CMD Execution from Non-Standard Parent Process -->
+  <!-- Technique: T1059.003 -->
+  <rule id="102449" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\cmd\.exe</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/c\ reg\ add</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)/c\ net\ user</field>
+    <description>Sigma: Suspicious CMD Execution from Non-Standard Parent Process</description>
+    <mitre><id>T1059.003</id></mitre>
+    <group>attack.t1059.003,attack.execution</group>
+  </rule>
+</group>

@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "ProcessCommandLine:(*HISTFILE\\=\\/dev\\/null* OR *HISTSIZE\\=0* OR *HISTFILESIZE\\=0* OR *unset\\ HISTFILE* OR *unset\\ HISTSIZE* OR *\\>\\ \\~\\/.bash_history* OR *\\>\\ \\/root\\/.bash_history* OR *history\\ \\-c* OR *history\\ \\-w\\ \\/dev\\/null* OR *set\\ \\+o\\ history*)",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

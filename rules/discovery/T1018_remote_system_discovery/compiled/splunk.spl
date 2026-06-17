@@ -1,0 +1,1 @@
+Image IN ("*\\nmap.exe", "*\\netscan.exe", "*\\masscan.exe", "*\\arp.exe", "*\\ping.exe") CommandLine IN ("*-sn*", "*-sV*", "*-sS*", "* -a *", "*/L*", "*-A *")

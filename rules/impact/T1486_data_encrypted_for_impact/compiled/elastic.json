@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.FolderPath:(*.encrypted OR *.locked OR *.crypto OR *.crypt OR *.enc OR *.ransom OR *.wnry OR *.WNCRYPT OR *.locky OR *.cerber OR *.zepto OR *.ryuk)) OR (winlog.event_data.InitiatingProcessFolderPath:*\\\\vssadmin.exe AND winlog.event_data.InitiatingProcessCommandLine:*delete\\ shadows*)",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

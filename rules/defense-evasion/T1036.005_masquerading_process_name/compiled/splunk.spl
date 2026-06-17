@@ -1,0 +1,1 @@
+Image IN ("*\\svchost.exe", "*\\lsass.exe", "*\\csrss.exe", "*\\wininit.exe", "*\\services.exe", "*\\winlogon.exe", "*\\smss.exe", "*\\taskhost.exe", "*\\taskhostw.exe") NOT (Image IN ("*\\Windows\\System32\\*", "*\\Windows\\SysWOW64\\*"))

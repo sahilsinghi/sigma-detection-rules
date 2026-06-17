@@ -1,0 +1,11 @@
+<group name="sigma,custom">
+  <!-- Sigma rule: Local User Account Created -->
+  <!-- Technique: T1136.001 -->
+  <rule id="104775" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="win.eventdata.subjectUserName" type="pcre2">(?i)\$</field>
+    <description>Sigma: Local User Account Created</description>
+    <mitre><id>T1136.001</id></mitre>
+    <group>attack.t1136.001,attack.persistence</group>
+  </rule>
+</group>

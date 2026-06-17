@@ -1,0 +1,42 @@
+title: Suspicious Process Initiating Outbound Web Connection
+id: 167235b3-9c4b-44f5-87d8-5a12a4176ac6
+status: experimental
+description: |
+  Detects processes commonly abused for C2 communication (powershell.exe, mshta.exe,
+  regsvr32.exe, rundll32.exe, certutil.exe) initiating outbound HTTP/HTTPS connections.
+  These processes have legitimate uses but are frequently abused by malware and
+  post-exploitation frameworks to communicate with command-and-control infrastructure.
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+  - https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/network_connection/net_connection_win_susp_process.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1071.001
+  - attack.command_and_control
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\mshta.exe'
+      - '\regsvr32.exe'
+      - '\rundll32.exe'
+      - '\certutil.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+    DestinationPort:
+      - 80
+      - 443
+      - 8080
+      - 8443
+    Initiated: 'true'
+  condition: selection
+falsepositives:
+  - PowerShell scripts legitimately downloading updates or content from the internet
+  - certutil.exe used for legitimate certificate operations involving OCSP/CRL checks
+  - Legitimate Windows Defender or Update processes using rundll32 for web access
+level: medium

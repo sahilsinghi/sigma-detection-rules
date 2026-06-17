@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\cmd.exe" and (ProcessCommandLine contains "/c reg add" or ProcessCommandLine contains "/c net user" or ProcessCommandLine contains "/c sc create" or ProcessCommandLine contains "whoami /priv" or ProcessCommandLine contains "/c wmic" or ProcessCommandLine contains "/c powershell")) and (not((InitiatingProcessFolderPath endswith "\\explorer.exe" or InitiatingProcessFolderPath endswith "\\cmd.exe" or InitiatingProcessFolderPath endswith "\\conhost.exe")))

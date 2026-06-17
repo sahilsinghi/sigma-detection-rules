@@ -1,0 +1,9 @@
+{
+  "query": {
+    "query_string": {
+      "query": "(winlog.event_data.InitiatingProcessFolderPath:(*\\\\w3wp.exe* OR *\\\\httpd.exe* OR *\\\\nginx.exe* OR *\\\\php\\-cgi.exe* OR *\\\\php.exe* OR *\\\\tomcat*)) AND (winlog.event_data.FolderPath:(*.asp OR *.aspx OR *.php OR *.jsp OR *.jspx OR *.cfm OR *.ashx OR *.asmx))",
+      "analyze_wildcard": true,
+      "default_field": "*"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=5140 ShareName IN ("*ADMIN$*", "*C$*", "*IPC$*")

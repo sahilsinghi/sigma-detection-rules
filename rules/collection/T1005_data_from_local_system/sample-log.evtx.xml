@@ -1,0 +1,46 @@
+<!-- Sample Sysmon EventID 1 - Process Creation -->
+<!-- Technique: T1005 - Data from Local System -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/>
+    <EventID>1</EventID>
+    <Version>5</Version>
+    <Level>4</Level>
+    <Task>1</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8000000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T15:33:48.112Z'/>
+    <EventRecordID>51289</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='4' ThreadID='124'/>
+    <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+    <Computer>FILESERVER-01.corp.local</Computer>
+    <Security UserID='S-1-5-18'/>
+  </System>
+  <EventData>
+    <Data Name='RuleName'>-</Data>
+    <Data Name='UtcTime'>2024-01-15 15:33:48.112</Data>
+    <Data Name='ProcessGuid'>{A3B4C5D6-A012-B123-5678-901234567890}</Data>
+    <Data Name='ProcessId'>6712</Data>
+    <Data Name='Image'>C:\Windows\System32\robocopy.exe</Data>
+    <Data Name='FileVersion'>10.0.19041.1</Data>
+    <Data Name='Description'>Microsoft Robocopy</Data>
+    <Data Name='Product'>Microsoft® Windows® Operating System</Data>
+    <Data Name='Company'>Microsoft Corporation</Data>
+    <Data Name='OriginalFileName'>robocopy.exe</Data>
+    <Data Name='CommandLine'>robocopy.exe "C:\Users\alice.jones\Documents" "C:\Windows\Temp\staging\docs" /E /COPYALL</Data>
+    <Data Name='CurrentDirectory'>C:\Windows\Temp\</Data>
+    <Data Name='User'>CORP\alice.jones</Data>
+    <Data Name='LogonGuid'>{B4C5D6E7-B123-C234-6789-012345678901}</Data>
+    <Data Name='LogonId'>0x3a1f7</Data>
+    <Data Name='TerminalSessionId'>1</Data>
+    <Data Name='IntegrityLevel'>High</Data>
+    <Data Name='Hashes'>MD5=CCB12CFBEA95A2157C6EE5D2E0D13C17,SHA256=5E6F7A8B9C0D1E2F3A4B5C6D7E8F9A0B1C2D3E4F5A6B7C8D9E0F1A2B3C4D5E6F</Data>
+    <Data Name='ParentProcessGuid'>{C5D6E7F8-C234-D345-789A-123456789012}</Data>
+    <Data Name='ParentProcessId'>4523</Data>
+    <Data Name='ParentImage'>C:\Windows\Temp\stage_data.exe</Data>
+    <Data Name='ParentCommandLine'>stage_data.exe --target documents</Data>
+    <Data Name='ParentUser'>CORP\alice.jones</Data>
+  </EventData>
+</Event>

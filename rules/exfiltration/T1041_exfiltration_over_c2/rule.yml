@@ -1,0 +1,51 @@
+title: Exfiltration via Suspicious Process Outbound Network Connection
+id: 0525ffe5-93e8-46e6-8b9d-3337e6097377
+status: experimental
+description: |
+  Detects data exfiltration attempts by monitoring outbound network connections
+  from processes commonly abused for data transfer (powershell.exe, curl.exe,
+  wget.exe, certutil.exe) to non-standard ports. Attackers use these tools to
+  exfiltrate collected data over established C2 channels or direct connections.
+references:
+  - https://attack.mitre.org/techniques/T1041/
+  - https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/network_connection/net_connection_win_susp_outbound_connection.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1041
+  - attack.exfiltration
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\curl.exe'
+      - '\wget.exe'
+      - '\certutil.exe'
+      - '\bitsadmin.exe'
+      - '\ftp.exe'
+    Initiated: 'true'
+  filter_common_ports:
+    DestinationPort:
+      - 53
+      - 67
+      - 68
+      - 80
+      - 123
+      - 135
+      - 137
+      - 138
+      - 139
+      - 443
+      - 445
+      - 5985
+      - 5986
+  condition: selection and not filter_common_ports
+falsepositives:
+  - Legitimate administrative tools using non-standard ports for management
+  - FTP clients connecting to legitimate FTP servers on port 21
+  - Development tools downloading packages from non-standard repository ports
+level: high

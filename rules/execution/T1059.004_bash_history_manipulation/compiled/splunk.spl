@@ -1,0 +1,1 @@
+CommandLine IN ("*HISTFILE=/dev/null*", "*HISTSIZE=0*", "*HISTFILESIZE=0*", "*unset HISTFILE*", "*unset HISTSIZE*", "*> ~/.bash_history*", "*> /root/.bash_history*", "*history -c*", "*history -w /dev/null*", "*set +o history*")

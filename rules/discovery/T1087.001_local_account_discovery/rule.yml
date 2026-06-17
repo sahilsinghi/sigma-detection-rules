@@ -1,0 +1,38 @@
+title: Local Account Enumeration via Net Commands
+id: ab7656cb-d2ac-4a41-be54-b7f8b823c9f2
+status: experimental
+description: |
+  Detects account enumeration using net.exe and net1.exe with commands for
+  listing users, local groups, or domain groups. Post-compromise, attackers
+  routinely enumerate local accounts and groups to understand the security
+  posture and identify high-privilege accounts for lateral movement.
+references:
+  - https://attack.mitre.org/techniques/T1087/001/
+  - https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/net-user
+  - https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_net_user_add.yml
+author: Sahil Singhi
+date: 2024-01-15
+tags:
+  - attack.t1087.001
+  - attack.discovery
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains:
+      - ' user'
+      - ' localgroup'
+      - ' group'
+      - ' accounts'
+  filter_add:
+    CommandLine|contains: '/add'
+  condition: selection and not filter_add
+falsepositives:
+  - IT helpdesk staff checking user account status or group memberships
+  - Automated scripts for auditing user account configurations
+  - System administrators running account inventory checks
+level: low

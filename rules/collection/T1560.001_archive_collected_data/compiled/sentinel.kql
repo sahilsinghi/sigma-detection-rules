@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "\\7z.exe" or FolderPath endswith "\\7za.exe" or FolderPath endswith "\\rar.exe" or FolderPath endswith "\\WinRAR.exe" or FolderPath endswith "\\winrar.exe") and (ProcessCommandLine contains " -p" or ProcessCommandLine contains " -hp" or ProcessCommandLine contains "/hp") and ProcessCommandLine contains " a "

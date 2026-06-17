@@ -1,0 +1,35 @@
+<!-- Sample Windows Security EventID 4769 - A Kerberos service ticket was requested -->
+<!-- Technique: T1558.003 - Steal or Forge Kerberos Tickets: Kerberoasting -->
+<!-- Sanitized: real hostnames/IPs/usernames replaced with placeholders -->
+<!-- Note: RC4 encryption (0x17) for a service account TGS is the key indicator -->
+<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>
+  <System>
+    <Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-A5BA-3E3B0328C30D}'/>
+    <EventID>4769</EventID>
+    <Version>0</Version>
+    <Level>0</Level>
+    <Task>14337</Task>
+    <Opcode>0</Opcode>
+    <Keywords>0x8020000000000000</Keywords>
+    <TimeCreated SystemTime='2024-01-15T15:32:08.773Z'/>
+    <EventRecordID>1089234</EventRecordID>
+    <Correlation/>
+    <Execution ProcessID='672' ThreadID='756'/>
+    <Channel>Security</Channel>
+    <Computer>DC01.corp.local</Computer>
+    <Security/>
+  </System>
+  <EventData>
+    <Data Name='TargetUserName'>svc-mssql</Data>
+    <Data Name='TargetDomainName'>CORP.LOCAL</Data>
+    <Data Name='ServiceName'>MSSQLSvc/dbserver01.corp.local:1433</Data>
+    <Data Name='ServiceSid'>S-1-5-21-1234567890-1234567890-1234567890-1110</Data>
+    <Data Name='TicketOptions'>0x40810000</Data>
+    <Data Name='TicketEncryptionType'>0x17</Data>
+    <Data Name='IpAddress'>::ffff:192.168.1.105</Data>
+    <Data Name='IpPort'>52341</Data>
+    <Data Name='Status'>0x0</Data>
+    <Data Name='LogonGuid'>{091A2B3C-0123-2345-6789-012345678901}</Data>
+    <Data Name='TransmittedServices'>-</Data>
+  </EventData>
+</Event>
